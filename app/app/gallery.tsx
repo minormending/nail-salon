@@ -14,6 +14,7 @@ import { deletePicture } from '../src/lib/pictures';
 import { cancelReminder, deepestAt, stageAt } from '../src/lib/stain';
 import { emptyNailDesign, useStore, type Item } from '../src/state/store';
 import { border, colors, fonts } from '../src/theme';
+import { qaUi } from '../src/dev/qa';
 
 type Filter = 'all' | 'henna' | 'nails';
 const FILTERS: { id: Filter; name: string; icon: IconName }[] = [
@@ -87,7 +88,7 @@ export default function Gallery() {
   const { width } = useWindowDimensions();
   const items = useStore((s) => s.items);
   const speed = useStore((s) => s.settings.speed);
-  const [filter, setFilter] = useState<Filter>('all');
+  const [filter, setFilter] = useState<Filter>(() => qaUi<Filter>('gallery.filter') ?? 'all');
   const [now, setNow] = useState(() => Date.now());
 
   // Henna keeps changing while you're away: recompute the stages whenever this screen shows.

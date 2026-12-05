@@ -12,6 +12,7 @@ import { armFor, fitPair, pairRaise } from '../../src/lib/henna';
 import { STAGE_COLOR, stageAt, type StainStage } from '../../src/lib/stain';
 import { useStore, type HennaDesign } from '../../src/state/store';
 import { border, colors, fonts } from '../../src/theme';
+import { qaUi } from '../../src/dev/qa';
 
 const STAGES: { id: StainStage; name: string; short: string; when: string; alt: string; body: string }[] = [
   {
@@ -76,7 +77,7 @@ export default function Stain() {
   const settings = useStore((s) => s.settings);
 
   const [now, setNow] = useState(() => Date.now());
-  const [preview, setPreview] = useState<StainStage | null>(null);
+  const [preview, setPreview] = useState<StainStage | null>(() => qaUi<StainStage>('stain.preview') ?? null);
   const [fit, setFit] = useState({ handW: 200, bleed: 70, raise: 0, arm: 0 });
   const handW = fit.handW;
 

@@ -33,6 +33,7 @@ import {
 } from '../../src/lib/henna';
 import { useStore, type Hand, type Stamp } from '../../src/state/store';
 import { border, colors, fonts } from '../../src/theme';
+import { qaUi } from '../../src/dev/qa';
 
 type History = { stack: BothHands[]; idx: number };
 
@@ -152,12 +153,12 @@ export default function Studio() {
   if (!init.current) init.current = startLayers();
 
   const [hist, setHist] = useState<History>({ stack: [init.current.hands], idx: 0 });
-  const [tool, setTool] = useState<StudioTool>('cone');
-  const [nib, setNib] = useState<1 | 2 | 3>(2);
-  const [mirror, setMirror] = useState(init.current.mirror);
-  const [activeLayer, setActiveLayer] = useState<0 | 1>(0);
+  const [tool, setTool] = useState<StudioTool>(() => qaUi<StudioTool>('studio.tool') ?? 'cone');
+  const [nib, setNib] = useState<1 | 2 | 3>(() => qaUi<1 | 2 | 3>('studio.nib') ?? 2);
+  const [mirror, setMirror] = useState(qaUi<boolean>('studio.mirror') ?? init.current.mirror);
+  const [activeLayer, setActiveLayer] = useState<0 | 1>(() => qaUi<0 | 1>('studio.layer') ?? 0);
   const [motif, setMotif] = useState(getPickedMotif());
-  const [focus, setFocus] = useState<Hand>('left');
+  const [focus, setFocus] = useState<Hand>(() => qaUi<Hand>('studio.focus') ?? 'left');
   const [canvas, setCanvas] = useState({ w: 360, h: 420 });
   // 0 = the left hand is in front, 1 = the right hand is
   const swap = useRef(new Animated.Value(0)).current;

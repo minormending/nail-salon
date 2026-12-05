@@ -49,6 +49,7 @@ import {
 } from '../../src/lib/hennaSections';
 import { emptyHennaDesign, useStore, type HennaDesign, type Section } from '../../src/state/store';
 import { border, colors, fonts } from '../../src/theme';
+import { qaUi } from '../../src/dev/qa';
 
 /** What the child has chosen: a section, or "all fingers" (the five digits together). */
 type Sel = Section | 'fingers';
@@ -273,11 +274,11 @@ export default function SalonHenna() {
 
   const secs = useMemo<Sections>(() => fullSections(draft.sections ?? sectionsFromParts(draft.parts)), [draft]);
   const [sel, setSelRaw] = useState<Sel>(
-    () => nextTarget(fullSections(useStore.getState().draftStencil.sections)) ?? 'gol',
+    () => qaUi<Sel>('henna.sel') ?? nextTarget(fullSections(useStore.getState().draftStencil.sections)) ?? 'gol',
   );
   /** The highlight shows once the child chose a part; after the last inking it rests. */
   const [glow, setGlow] = useState(
-    () => !!nextTarget(fullSections(useStore.getState().draftStencil.sections)),
+    () => !!qaUi('henna.sel') || !!nextTarget(fullSections(useStore.getState().draftStencil.sections)),
   );
   const setSel = useCallback((x: Sel) => {
     setSelRaw(x);

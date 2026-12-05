@@ -51,6 +51,7 @@ import {
 } from '../../src/lib/nailNames';
 import { DIGITS, emptyNailDesign, handNails, lookShape, useStore, type Digit, type NailDesign, type NailLook } from '../../src/state/store';
 import { border, colors, fonts } from '../../src/theme';
+import { qaUi } from '../../src/dev/qa';
 
 const MAX_STICKERS = 8;
 /** The panel's two swappable rows keep one height, so the canvas above never jumps. */
@@ -75,8 +76,8 @@ export default function SalonNails() {
   const params = useLocalSearchParams<{ zoom?: string }>();
   // Which of Shape / Pattern / Stickers the zoomed panel shows; the Stickers tab opens on stickers.
   type Mode = 'shape' | 'pattern' | 'stickers';
-  const [mode, setModeRaw] = useState<Mode>(() => (params.zoom ? 'stickers' : 'pattern'));
-  const [pick, setPick] = useState<string | null>(null);
+  const [mode, setModeRaw] = useState<Mode>(() => qaUi<Mode>('nails.mode') ?? (params.zoom ? 'stickers' : 'pattern'));
+  const [pick, setPick] = useState<string | null>(() => qaUi<string>('nails.pick') ?? null);
   const setMode = (m: Mode) => {
     setModeRaw(m);
     if (m !== 'stickers') setPick(null);

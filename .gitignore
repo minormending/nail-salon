@@ -13,3 +13,6 @@ npm-debug.log*
 # Logs / temp
 *.log
 art-private/
+
+# QA checker build output
+qa/out/

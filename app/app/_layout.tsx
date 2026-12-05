@@ -15,6 +15,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { whenHydrated } from '../src/state/store';
 import { colors } from '../src/theme';
+import { QaBridge } from '../src/dev/QaBridge';
+import { qaBuild } from '../src/dev/qa';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -54,6 +56,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.cream }}>
       <SafeAreaProvider>
         <StatusBar style="dark" />
+        {qaBuild() ? <QaBridge /> : null}
         <Stack
           screenOptions={{
             headerShown: false,

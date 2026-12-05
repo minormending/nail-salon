@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paisley QA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap");
+:root {
+  --bg: #FFF3DC; --surface: #FFFBF2; --surface-2: #FBE8C8; --ink: #40163C; --soft: #6A4A60; --line: #E9D3B4;
+  --accent: #C2185B; --accent-ink: #FFF3DC; --accent-soft: #F8D9E3; --warm: #C2185B; --warm-soft: #F8D9E3;
+  --bezel: #40163C; --shadow: 0 1px 2px rgba(64,22,60,.08), 0 8px 24px rgba(64,22,60,.10);
+  --t-layout: #16A0BD; --t-copy: #B07A0E; --t-art: #C2185B; --t-feel: #0E8A6E; --t-bug: #B8402E; --t-idea: #7B1FA2;
+  --gutter: max(16px, env(safe-area-inset-left, 0px)); --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1E1219; --surface: #2A1A24; --surface-2: #36222F; --ink: #FBEBD5; --soft: #C9AFC0; --line: #4A3242;
+    --accent: #EE6A97; --accent-ink: #1E1219; --accent-soft: #4A2234; --warm: #EE6A97; --warm-soft: #4A2234;
+    --bezel: #0D070B; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    --t-layout: #6FCBE0; --t-copy: #E7BE5C; --t-art: #EE6A97; --t-feel: #5CC9A9; --t-bug: #EE8672; --t-idea: #C79CE0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1E1219; --surface: #2A1A24; --surface-2: #36222F; --ink: #FBEBD5; --soft: #C9AFC0; --line: #4A3242;
+  --accent: #EE6A97; --accent-ink: #1E1219; --accent-soft: #4A2234; --warm: #EE6A97; --warm-soft: #4A2234;
+  --bezel: #0D070B; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  --t-layout: #6FCBE0; --t-copy: #E7BE5C; --t-art: #EE6A97; --t-feel: #5CC9A9; --t-bug: #EE8672; --t-idea: #C79CE0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 14px/1.45 Nunito, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-family: "Baloo 2", Nunito, sans-serif; font-weight: 800; letter-spacing: 0; }
+
+.app { display: grid; grid-template-columns: 292px minmax(0, 1fr) 372px; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; }
+.top { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 10px var(--gutter-r) 10px var(--gutter); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top h1 { font-size: 22px; line-height: 1; }
+.top .sub { color: var(--soft); font-size: 13px; }
+.top .grow { flex: 1; }
+.panel { min-height: 0; display: flex; flex-direction: column; }
+.panel.nav { padding-left: var(--gutter); border-right: 1px solid var(--line); }
+.panel.comments { padding-right: var(--gutter-r); border-left: 1px solid var(--line); background: var(--surface); }
+.panel.device { padding: 0 16px; }
+.scroll { overflow: auto; min-height: 0; flex: 1; }
+
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; min-height: 34px; font-weight: 700; font-size: 13px; }
+.btn:hover:not(:disabled) { background: var(--surface-2); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.06); }
+.btn.quiet { border-color: transparent; background: transparent; padding: 4px 10px; min-height: 30px; color: var(--soft); }
+.btn.danger { color: var(--t-bug); }
+.btn.icon { width: 36px; padding: 0; font-size: 18px; line-height: 1; }
+.field { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 7px 10px; min-height: 36px; width: 100%; }
+select.field { width: auto; padding-right: 6px; }
+
+.nav-head { padding: 12px 12px 8px 0; display: grid; gap: 8px; }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft); user-select: none; cursor: pointer; }
+.nav-list { padding: 0 12px 24px 0; }
+.group { margin-top: 14px; }
+.group > h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-family: Nunito, sans-serif; font-weight: 800; color: var(--soft); display: flex; align-items: center; gap: 8px; padding: 0 2px 6px; }
+.group > h2 .n { font-weight: 600; letter-spacing: 0; text-transform: none; }
+.row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 10px; padding: 6px 8px; min-height: 34px; }
+.row:hover { background: var(--surface-2); }
+.row[aria-current="true"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.row .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { background: var(--warm); color: #fff; border-radius: 999px; min-width: 20px; height: 20px; padding: 0 6px; font-size: 12px; font-weight: 700; display: inline-grid; place-items: center; flex: none; }
+.empty { color: var(--soft); padding: 12px 4px; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0 8px; }
+.toolbar .grow { flex: 1; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; padding: 6px 12px; min-height: 34px; font-weight: 700; font-size: 13px; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.tones { display: inline-flex; gap: 6px; align-items: center; }
+.tones button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); padding: 0; background: var(--sw); }
+.tones button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.caption { padding: 0 2px 8px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.caption h2 { font-size: 20px; }
+.caption .sub { color: var(--soft); font-size: 13px; }
+.stage { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; padding: 8px 0 20px; position: relative; }
+.bezel { background: var(--bezel); border-radius: 30px; padding: 7px; box-shadow: var(--shadow); }
+.screen { position: relative; overflow: hidden; border-radius: 23px; background: #FFF3DC; }
+.screen iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #FFF3DC; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(2px); z-index: 2; }
+.overlay > div { max-width: 340px; display: grid; gap: 12px; justify-items: center; }
+.overlay[hidden] { display: none; }
+.dim { color: var(--soft); }
+.hint { color: var(--soft); font-size: 12px; padding: 0 2px 6px; }
+
+.c-head { padding: 12px 12px 0 16px; display: grid; gap: 10px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { border: 0; background: transparent; padding: 8px 12px; font-weight: 700; color: var(--soft); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.c-body { padding: 12px 12px 16px 16px; display: grid; gap: 10px; align-content: start; }
+.note { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; color: var(--soft); font-size: 13px; }
+.note.err { background: var(--warm-soft); color: var(--ink); }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
+.card.fixed { opacity: .66; }
+.card.fixed .text { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--soft) 60%, transparent); }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 12px; color: var(--soft); }
+.card .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.card .actions { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; margin: 0 -6px -4px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; color: var(--tag); background: color-mix(in srgb, var(--tag) 16%, transparent); }
+[data-tag="Layout"] { --tag: var(--t-layout); } [data-tag="Copy"] { --tag: var(--t-copy); } [data-tag="Art"] { --tag: var(--t-art); }
+[data-tag="Feel"] { --tag: var(--t-feel); } [data-tag="Bug"] { --tag: var(--t-bug); } [data-tag="Idea"] { --tag: var(--t-idea); }
+.compose { display: grid; gap: 8px; padding: 12px 12px 14px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.compose textarea { resize: vertical; min-height: 72px; max-height: 240px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; min-height: 28px; }
+.chips button[aria-pressed="true"] { color: var(--tag); border-color: var(--tag); background: color-mix(in srgb, var(--tag) 16%, transparent); }
+.compose .foot { display: flex; align-items: center; gap: 8px; }
+.compose .foot .grow { flex: 1; font-size: 12px; color: var(--soft); }
+.open-group { display: grid; gap: 6px; }
+.open-group > h3 { font-size: 16px; }
+.jump { text-align: left; width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; display: grid; gap: 4px; }
+.jump:hover { border-color: var(--accent); }
+.jump .text { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; height: auto; }
+  .panel { padding-left: var(--gutter) !important; padding-right: var(--gutter-r) !important; border: 0 !important; }
+  .panel.device { order: 1; padding-bottom: 8px !important; }
+  .panel.comments { order: 2; border-top: 1px solid var(--line) !important; }
+  .panel.nav { order: 3; border-top: 1px solid var(--line) !important; }
+  .panel .scroll { overflow: visible; }
+  .panel .nav-list { max-height: 70vh; overflow: auto; flex: none; }
+  .c-head, .c-body, .compose { padding-left: 0; padding-right: 0; }
+  .nav-head { padding-right: 0; }
+  .stage { overflow: visible; padding-bottom: 12px; }
+  .top .sub { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <header class="top">
+    <h1>Paisley QA</h1>
+    <span class="sub" id="summary">Loading&#x2026;</span>
+    <span class="grow"></span>
+    <button class="btn quiet" id="theme" type="button" title="Switch light / dark">Theme</button>
+  </header>
+
+  <aside class="panel nav" aria-label="Screens">
+    <div class="nav-head">
+      <input class="field" id="search" type="search" placeholder="Search screens and states" aria-label="Search">
+      <label class="toggle"><input type="checkbox" id="onlyOpen"> Only with open comments</label>
+    </div>
+    <div class="scroll nav-list" id="navList"></div>
+  </aside>
+
+  <main class="panel device" aria-label="Phone">
+    <div class="toolbar">
+      <button class="btn icon" id="prev" type="button" aria-label="Previous state" title="Previous (&#x2190;)">&#x2039;</button>
+      <button class="btn icon" id="next" type="button" aria-label="Next state" title="Next (&#x2192;)">&#x203A;</button>
+      <span class="dim" id="pos" aria-live="polite"></span>
+      <span class="grow"></span>
+      <button class="btn" id="reset" type="button" title="Show this state again from the start">Reset state</button>
+      <button class="btn quiet" id="reload" type="button" title="Reload the app">Reload app</button>
+    </div>
+    <div class="toolbar" style="padding-top:0">
+      <div class="seg" id="devices" role="group" aria-label="Phone size"></div>
+      <span class="grow"></span>
+      <div class="tones" id="tones" role="group" aria-label="Skin tone"></div>
+    </div>
+    <div class="caption"><h2 id="capTitle">&#x2013;</h2><span class="sub" id="capSub"></span></div>
+    <div class="hint">The phone is the real app: tap, paint and draw to try things. Reset state puts the screen back.</div>
+    <div class="stage" id="stage">
+      <div class="bezel">
+        <div class="screen" id="screen">
+          <iframe id="frame" title="Paisley"></iframe>
+          <div class="overlay" id="overlay"><div><span class="dim" id="overlayMsg">Starting the app&#x2026;</span><button class="btn" id="overlayRetry" type="button" hidden>Reload</button></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="panel comments" aria-label="Comments">
+    <div class="c-head">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabState" aria-selected="true">This state</button>
+        <button type="button" role="tab" id="tabOpen" aria-selected="false">All open</button>
+      </div>
+    </div>
+    <div class="scroll"><div class="c-body" id="cBody"></div></div>
+    <form class="compose" id="compose" autocomplete="off">
+      <textarea class="field" id="text" placeholder="What did you notice?" aria-label="Comment"></textarea>
+      <div class="chips" id="tags" role="group" aria-label="Tag"></div>
+      <div class="foot"><span class="grow" id="composeNote">&#x2318;/Ctrl + Enter to add</span><button class="btn primary" id="add" type="submit">Add comment</button></div>
+    </form>
+  </aside>
+</div>
+
+<script>
+(() => {
+'use strict';
+const TONES = [
+  ['t0', 'Colouring book', '#FFFFFF'], ['t1', 'Lightest', '#F9E4D4'], ['t2', 'Light', '#EFC8A8'], ['t3', 'Medium light', '#D9A47C'],
+  ['t4', 'Medium', '#B47A54'], ['t5', 'Medium deep', '#83533A'], ['t6', 'Deepest', '#553324'], ['t7', 'Green', '#8CC181'],
+];
+const toneName = id => (TONES.find(t => t[0] === id) || [id, id])[1];
+const TAGS = ['Layout', 'Copy', 'Art', 'Feel', 'Bug', 'Idea'];
+const DEVICES = {
+  small: { label: 'Small 16:9', w: 360, h: 640, hint: '360 × 640' },
+  pixel7: { label: 'Pixel 7', w: 412, h: 915, hint: '412 × 915' },
+  tablet: { label: 'Tablet', w: 800, h: 1280, hint: '800 × 1280' },
+};
+const $ = id => document.getElementById(id);
+const h = (tag, props, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v; else if (k === 'text') el.textContent = v;
+    else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (k === 'dataset') Object.assign(el.dataset, v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+  return el;
+};
+
+// ---- view state, kept per viewer ----
+const KEY = 'paisley-qa:v1';
+const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
+const S = {
+  fixture: typeof saved.fixture === 'string' ? saved.fixture : 'home',
+  tone: TONES.some(t => t[0] === saved.tone) ? saved.tone : 't3',
+  device: DEVICES[saved.device] ? saved.device : 'pixel7',
+  theme: ['light', 'dark'].includes(saved.theme) ? saved.theme : '',
+  tab: 'state', tag: 'Layout',
+  items: [], byName: new Map(), ready: false, loaded: false,
+  query: '', onlyOpen: false,
+  comments: [], commentsStatus: 'pending',
+  me: null, names: new Map(), confirmDelete: null,
+};
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ fixture: S.fixture, tone: S.tone, device: S.device, theme: S.theme })); } catch {} };
+if (S.theme) document.documentElement.dataset.theme = S.theme;
+
+// ---- the app frame ----
+const frame = $('frame');
+const appWin = () => { try { return frame.contentWindow; } catch { return null; } };
+let token = 0;
+function loadFrame() {
+  const my = ++token;
+  S.ready = false;
+  overlay('Starting the app…');
+  frame.src = `game/index.html?${new URLSearchParams({ fixture: S.fixture, tone: S.tone })}`;
+  frame.addEventListener('load', () => waitForBridge(my), { once: true });
+}
+function waitForBridge(my) {
+  let tries = 0;
+  const tick = () => {
+    if (my !== token) return;
+    const w = appWin();
+    if (w && w.__paisley) return onBridge(w, my);
+    if (++tries >= 60) return overlay('The app did not start. It may still be loading, or the export is broken.', true);
+    setTimeout(tick, 200);
+  };
+  tick();
+}
+function onBridge(w, my) {
+  if (my !== token) return;
+  if (!S.loaded) {
+    S.items = w.__paisley.list();
+    S.byName = new Map(S.items.map((it, i) => [it.name, { ...it, index: i }]));
+    S.loaded = true;
+    if (!S.byName.has(S.fixture)) S.fixture = S.items[0].name;
+  }
+  S.ready = true;
+  hideOverlay();
+  try { w.document.addEventListener('keydown', onKey); } catch {}
+  select();
+  renderAll();
+}
+function select() {
+  const w = appWin();
+  if (!S.ready || !w || !w.__paisley || !S.byName.has(S.fixture)) return;
+  try { w.__paisley.select(S.fixture, S.tone); } catch (e) { overlay(`Could not open ${S.fixture}: ${e && e.message}`, true); }
+}
+function overlay(msg, retry) { $('overlay').hidden = false; $('overlayMsg').textContent = msg; $('overlayRetry').hidden = !retry; }
+function hideOverlay() { $('overlay').hidden = true; }
+
+// ---- comment counts ----
+function counts() {
+  const byFixture = new Map(); let total = 0;
+  for (const c of S.comments) {
+    if (c.status !== 'open') continue;
+    total++;
+    byFixture.set(c.fixture, (byFixture.get(c.fixture) || 0) + 1);
+  }
+  return { byFixture, total };
+}
+
+// ---- navigator ----
+const itemText = it => `${it.name} ${it.group} ${it.label} ${it.route}`.toLowerCase();
+function filtered() {
+  const terms = S.query.toLowerCase().split(/\s+/).filter(Boolean), { byFixture } = counts();
+  return S.items.filter(it => it.name === S.fixture || ((!terms.length || terms.every(t => itemText(it).includes(t))) && (!S.onlyOpen || byFixture.get(it.name))));
+}
+function renderNav() {
+  const list = $('navList');
+  if (!S.loaded) { list.replaceChildren(h('div', { class: 'empty', text: 'Loading screens…' })); return; }
+  const { byFixture } = counts(), groups = new Map();
+  for (const it of filtered()) { if (!groups.has(it.group)) groups.set(it.group, []); groups.get(it.group).push(it); }
+  const frag = document.createDocumentFragment();
+  for (const [name, items] of groups) {
+    const g = h('div', { class: 'group' }, h('h2', {}, name, h('span', { class: 'n', text: String(items.length) })));
+    for (const it of items) {
+      const n = byFixture.get(it.name) || 0;
+      g.append(h('button', { class: 'row', type: 'button', title: it.name, 'aria-current': it.name === S.fixture ? 'true' : 'false', dataset: { name: it.name } },
+        h('span', { class: 'label', text: it.label }), n ? h('span', { class: 'badge', text: String(n), title: `${n} open` }) : null));
+    }
+    frag.append(g);
+  }
+  if (!frag.childNodes.length) frag.append(h('div', { class: 'empty', text: S.onlyOpen ? 'No open comments match.' : 'Nothing matches.' }));
+  list.replaceChildren(frag);
+  const cur = list.querySelector('[aria-current="true"]');
+  if (cur && S.scrollNav) { cur.scrollIntoView({ block: 'nearest' }); S.scrollNav = false; }
+}
+$('navList').addEventListener('click', e => { const row = e.target.closest('button.row'); if (row) go({ fixture: row.dataset.name }); });
+$('search').addEventListener('input', e => { S.query = e.target.value; renderNav(); renderPos(); });
+$('onlyOpen').addEventListener('change', e => { S.onlyOpen = e.target.checked; renderNav(); renderPos(); });
+
+// ---- moving between states ----
+function go(next) {
+  if (next.fixture && S.byName.has(next.fixture)) { if (next.fixture !== S.fixture) S.confirmDelete = null; S.fixture = next.fixture; S.scrollNav = true; }
+  if (next.tone && TONES.some(t => t[0] === next.tone)) S.tone = next.tone;
+  if (next.device && DEVICES[next.device]) S.device = next.device;
+  persist(); select(); renderAll();
+}
+function step(dir) {
+  const order = filtered(), i = order.findIndex(it => it.name === S.fixture);
+  const target = order[i + dir]; if (target) go({ fixture: target.name });
+}
+function onKey(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+}
+document.addEventListener('keydown', onKey);
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+$('reset').addEventListener('click', select);
+$('reload').addEventListener('click', loadFrame);
+$('overlayRetry').addEventListener('click', loadFrame);
+$('theme').addEventListener('click', () => {
+  const dark = (S.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  S.theme = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = S.theme; persist();
+});
+
+// ---- phone size and skin tone ----
+function renderDevices() {
+  $('devices').replaceChildren(...Object.entries(DEVICES).map(([key, d]) =>
+    h('button', { type: 'button', 'aria-pressed': key === S.device ? 'true' : 'false', title: d.hint, text: d.label, onclick: () => go({ device: key }) })));
+}
+function renderTones() {
+  $('tones').replaceChildren(...TONES.map(([id, name, sw]) =>
+    h('button', { type: 'button', 'aria-pressed': id === S.tone ? 'true' : 'false', title: name, 'aria-label': name, style: { '--sw': sw }, onclick: () => go({ tone: id }) })));
+}
+function fit() {
+  const d = DEVICES[S.device], stage = $('stage'), stacked = matchMedia('(max-width: 1100px)').matches;
+  const availW = stage.clientWidth - 14 - (stacked ? 0 : 8);
+  const availH = stacked ? Math.max(420, innerHeight * 0.78) : stage.clientHeight - 14 - 28;
+  const s = Math.max(0.2, Math.min(1, availW / d.w, availH / d.h));
+  $('screen').style.width = Math.round(d.w * s) + 'px'; $('screen').style.height = Math.round(d.h * s) + 'px';
+  frame.style.width = d.w + 'px'; frame.style.height = d.h + 'px'; frame.style.transform = `scale(${s})`;
+}
+new ResizeObserver(fit).observe($('stage')); addEventListener('resize', fit);
+
+function renderPos() {
+  const order = filtered(), i = order.findIndex(it => it.name === S.fixture);
+  $('pos').textContent = order.length ? `${i >= 0 ? i + 1 : '–'} / ${order.length}` : '';
+  $('prev').disabled = i <= 0; $('next').disabled = i < 0 || i >= order.length - 1;
+}
+function renderCaption() {
+  const it = S.byName.get(S.fixture);
+  $('capTitle').textContent = it ? it.label : S.fixture;
+  $('capSub').textContent = [it && it.group, DEVICES[S.device].label, toneName(S.tone)].filter(Boolean).join(' · ');
+  if (S.loaded) {
+    const { total } = counts();
+    $('summary').textContent = `${S.items.length} states · ${total} open comment${total === 1 ? '' : 's'}`;
+  }
+}
+
+// ---- comments ----
+let db = null, user = null, unsub = null, loadTimer = null;
+function fmtTime(iso) {
+  const t = Date.parse(iso); if (!t) return '';
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return 'just now'; if (m < 60) return `${m} min ago`;
+  if (m < 1440) return `${Math.round(m / 60)} h ago`;
+  if (m < 10080) return `${Math.round(m / 1440)} d ago`;
+  return new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+function resolveNames() {
+  if (!user) return;
+  const missing = [...new Set(S.comments.map(c => c.author).filter(a => a && !S.names.has(a)))];
+  if (!missing.length) return;
+  for (const id of missing) S.names.set(id, 'Someone');
+  Promise.resolve(user.profiles(missing)).then(p => {
+    for (const id of missing) { const prof = p && p[id]; S.names.set(id, (prof && prof.name) || 'Someone'); }
+    renderComments();
+  }).catch(() => {});
+}
+const where = c => `${toneName(c.tone)} · ${(DEVICES[c.device] || {}).label || c.device || ''}`;
+function commentCard(c) {
+  const mine = S.me && c.author === S.me, fixed = c.status === 'fixed';
+  const card = h('div', { class: 'card' + (fixed ? ' fixed' : '') },
+    h('div', { class: 'meta' }, h('span', { class: 'tag', dataset: { tag: c.tag }, text: c.tag || 'Note' }), h('span', { text: S.names.get(c.author) || 'Someone' }),
+      h('span', { text: fmtTime(c.createdAt) }), h('span', { text: where(c) }), fixed ? h('span', { text: 'Fixed' }) : null),
+    h('div', { class: 'text', text: c.text || '' }));
+  if (db && S.me) {
+    const actions = h('div', { class: 'actions' },
+      h('button', { class: 'btn quiet', type: 'button', text: fixed ? 'Reopen' : 'Mark fixed', onclick: () => update(c, { status: fixed ? 'open' : 'fixed' }) }));
+    if (c.tone !== S.tone || c.device !== S.device) actions.append(h('button', { class: 'btn quiet', type: 'button', text: 'Show as reported', onclick: () => go({ tone: c.tone, device: c.device }) }));
+    if (mine) {
+      if (S.confirmDelete === c.id) actions.append(h('span', { class: 'dim', text: 'Delete this comment?' }),
+        h('button', { class: 'btn quiet danger', type: 'button', text: 'Delete', onclick: () => remove(c) }),
+        h('button', { class: 'btn quiet', type: 'button', text: 'Keep', onclick: () => { S.confirmDelete = null; renderComments(); } }));
+      else actions.append(h('button', { class: 'btn quiet', type: 'button', text: 'Delete', onclick: () => { S.confirmDelete = c.id; renderComments(); } }));
+    }
+    card.append(actions);
+  }
+  return card;
+}
+function renderComments() {
+  const nodes = [];
+  $('tabState').setAttribute('aria-selected', S.tab === 'state'); $('tabOpen').setAttribute('aria-selected', S.tab === 'open');
+  const { total } = counts();
+  $('tabOpen').textContent = total ? `All open (${total})` : 'All open';
+  if (!window.claude) nodes.push(h('div', { class: 'note', text: 'Comments need the published page. Everything else works here.' }));
+  else if (S.commentsStatus === 'none') nodes.push(h('div', { class: 'note', text: 'Comments are not available for this viewer. Everything else works.' }));
+  else if (S.commentsStatus === 'error') nodes.push(h('div', { class: 'note err', text: 'Comments did not load. Check your connection; the rest of the page keeps working.' }, h('div', {}, h('button', { class: 'btn', type: 'button', text: 'Try again', onclick: subscribe }))));
+  else if (S.commentsStatus === 'pending') nodes.push(h('div', { class: 'note', text: 'Loading comments…' }));
+  else if (!S.me) nodes.push(h('div', { class: 'note', text: 'Comments are read-only for a signed-out viewer.' }));
+  if (S.commentsStatus === 'ok') {
+    if (S.tab === 'state') {
+      const mine = S.comments.filter(c => c.fixture === S.fixture).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+      if (!mine.length) nodes.push(h('div', { class: 'empty', text: 'No comments on this state yet.' }));
+      for (const c of mine) nodes.push(commentCard(c));
+    } else {
+      const open = S.comments.filter(c => c.status === 'open').sort((a, b) => (S.byName.get(a.fixture)?.index ?? 1e9) - (S.byName.get(b.fixture)?.index ?? 1e9) || (a.createdAt || '').localeCompare(b.createdAt || ''));
+      if (!open.length) nodes.push(h('div', { class: 'empty', text: 'Nothing open.' }));
+      const groups = new Map();
+      for (const c of open) { const k = c.screen || 'Other'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); }
+      for (const [k, list] of groups) {
+        const g = h('div', { class: 'open-group' }, h('h3', { text: k }));
+        for (const c of list) g.append(h('button', { class: 'jump', type: 'button', onclick: () => { S.tab = 'state'; go({ fixture: c.fixture, tone: c.tone, device: c.device }); } },
+          h('span', { class: 'meta' }, h('span', { class: 'tag', dataset: { tag: c.tag }, text: c.tag || 'Note' }), h('span', { text: c.variant || c.fixture }), h('span', { text: where(c) })),
+          h('span', { class: 'text', text: c.text || '' })));
+        nodes.push(g);
+      }
+    }
+  }
+  $('cBody').replaceChildren(...nodes);
+  const canWrite = !!(db && S.me && S.commentsStatus === 'ok' && S.tab === 'state' && S.byName.has(S.fixture));
+  $('compose').hidden = S.tab !== 'state';
+  $('text').disabled = !canWrite; $('add').disabled = !canWrite;
+  for (const b of $('tags').children) b.disabled = !canWrite;
+}
+async function update(c, patch) {
+  try { await db.collection('comments').doc(c.id).update({ ...patch, updatedAt: new Date().toISOString() }); } catch (e) { flash(`Could not update: ${e && e.message || 'try again'}`); }
+}
+async function remove(c) {
+  S.confirmDelete = null;
+  try { await db.collection('comments').doc(c.id).delete(); } catch (e) { flash(`Could not delete: ${e && e.message || 'try again'}`); }
+}
+function flash(msg) { $('composeNote').textContent = msg; }
+async function addComment() {
+  const text = $('text').value.trim(), it = S.byName.get(S.fixture);
+  if (!text || !db || !S.me || !it) return;
+  const now = new Date().toISOString();
+  $('add').disabled = true;
+  try {
+    await db.collection('comments').add({
+      fixture: it.name, screen: it.group, variant: it.label, route: it.route,
+      tone: S.tone, device: S.device, tag: S.tag, text, status: 'open', author: S.me, createdAt: now, updatedAt: now,
+    });
+    $('text').value = ''; flash('Added');
+  } catch (e) { flash(`Could not add: ${e && e.message || 'try again'}`); }
+  $('add').disabled = false;
+}
+$('compose').addEventListener('submit', e => { e.preventDefault(); addComment(); });
+$('text').addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); addComment(); } });
+$('tabState').addEventListener('click', () => { S.tab = 'state'; renderComments(); });
+$('tabOpen').addEventListener('click', () => { S.tab = 'open'; renderComments(); });
+function renderTags() {
+  $('tags').replaceChildren(...TAGS.map(t => h('button', { type: 'button', dataset: { tag: t }, 'aria-pressed': t === S.tag ? 'true' : 'false', text: t, onclick: () => { S.tag = t; renderTags(); renderComments(); } })));
+}
+function subscribe() {
+  if (!db) return;
+  if (unsub) { try { unsub(); } catch {} unsub = null; }
+  S.commentsStatus = 'pending'; renderComments();
+  clearTimeout(loadTimer);
+  loadTimer = setTimeout(() => { if (S.commentsStatus === 'pending') { S.commentsStatus = 'error'; renderComments(); } }, 10000);
+  try {
+    unsub = db.collection('comments').onSnapshot(snap => {
+      clearTimeout(loadTimer);
+      S.comments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      S.commentsStatus = 'ok';
+      resolveNames(); renderAll();
+    }, () => { clearTimeout(loadTimer); S.commentsStatus = 'error'; renderComments(); });
+  } catch { clearTimeout(loadTimer); S.commentsStatus = 'error'; renderComments(); }
+}
+async function initComments() {
+  if (!window.claude || typeof window.claude.use !== 'function') { S.commentsStatus = 'none'; renderComments(); return; }
+  try { [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]); } catch { db = null; user = null; }
+  if (!db) { S.commentsStatus = 'none'; renderComments(); return; }
+  try { S.me = user ? await user.id() : null; } catch { S.me = null; }
+  subscribe();
+}
+
+function renderAll() { renderNav(); renderPos(); renderCaption(); renderComments(); renderDevices(); renderTones(); fit(); }
+
+renderTags(); renderAll();
+loadFrame();
+initComments();
+})();
+</script>
+</body>
+</html>
