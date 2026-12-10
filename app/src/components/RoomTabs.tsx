@@ -2,15 +2,16 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { S } from '../i18n';
 import { border, colors, fonts } from '../theme';
 import { Icon, type IconName } from './Icon';
 
 export type Room = 'nails' | 'stickers' | 'henna';
 
 const TABS: { id: Room; label: string; icon: IconName; href: string }[] = [
-  { id: 'nails', label: 'Nails', icon: 'nails', href: '/salon/nails' },
-  { id: 'stickers', label: 'Stickers', icon: 'star', href: '/salon/nails?zoom=thumb' },
-  { id: 'henna', label: 'Henna', icon: 'henna', href: '/salon/henna' },
+  { id: 'nails', label: S.rooms.nails, icon: 'nails', href: '/salon/nails' },
+  { id: 'stickers', label: S.rooms.stickers, icon: 'star', href: '/salon/nails?zoom=thumb' },
+  { id: 'henna', label: S.rooms.henna, icon: 'henna', href: '/salon/henna' },
 ];
 
 /**
@@ -22,7 +23,7 @@ export function RoomTabs({ current, onSelect }: { current: Room; onSelect?: (roo
   return (
     <View
       accessibilityRole="tablist"
-      accessibilityLabel="Salon tables"
+      accessibilityLabel={S.rooms.tablist}
       style={{
         flexDirection: 'row',
         gap: 6,

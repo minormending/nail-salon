@@ -3,6 +3,7 @@ import { AccessibilityInfo, Pressable, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { S } from '../i18n';
 import { border, colors, fonts, radius } from '../theme';
 import { HardDrop } from './HardDrop';
 import { Icon } from './Icon';
@@ -86,7 +87,7 @@ export function useUndoChip(dismissWhen: readonly unknown[] = []): UndoChipApi {
 
   const offer = useCallback(
     (fn: UndoFn | void) => {
-      AccessibilityInfo.announceForAccessibility(fn ? 'Started again. Undo is available.' : 'Started again.');
+      AccessibilityInfo.announceForAccessibility(fn ? S.startAgain.announceUndo : S.startAgain.announce);
       if (!fn) return;
       baseline.current = NOT_SET;
       if (hideTimer.current) clearTimeout(hideTimer.current);
@@ -118,11 +119,11 @@ export function useUndoChip(dismissWhen: readonly unknown[] = []): UndoChipApi {
           const fn = undo?.fn;
           dismiss();
           fn?.();
-          AccessibilityInfo.announceForAccessibility('Put back.');
+          AccessibilityInfo.announceForAccessibility(S.startAgain.putBack);
         }}
         drop={3}
         radius={999}
-        accessibilityLabel="Undo start again"
+        accessibilityLabel={S.startAgain.undoLabel}
         face={{
           height: 44,
           flexDirection: 'row',
@@ -137,7 +138,7 @@ export function useUndoChip(dismissWhen: readonly unknown[] = []): UndoChipApi {
           numberOfLines={1}
           style={{ fontFamily: fonts.heading, fontSize: 16, color: colors.plum, includeFontPadding: false, flexShrink: 0 }}
         >
-          Undo
+          {S.common.undo}
         </Text>
       </HardDrop>
     </Animated.View>
@@ -166,7 +167,7 @@ export function StartAgainButton({ onConfirm, disabled, undo }: Props) {
         undo.offer(onConfirm());
       }}
       accessibilityRole="button"
-      accessibilityLabel="Start again"
+      accessibilityLabel={S.startAgain.label}
       accessibilityState={{ disabled: !!disabled }}
       style={({ pressed }) => ({
         width: 46,

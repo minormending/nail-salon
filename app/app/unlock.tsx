@@ -6,17 +6,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../src/components/Button';
 import { HennaHand } from '../src/components/HennaHand';
 import { Icon } from '../src/components/Icon';
+import { S } from '../src/i18n';
 import { useStore, type HennaDesign } from '../src/state/store';
 import { border, colors, fonts } from '../src/theme';
 
 // Not reachable in v1: the Studio is open for everyone. Kept ready for a future one-time unlock.
-const GETS = [
-  'A real henna cone, with nib width and pressure',
-  'Motif stamps, mirroring and jaali fill',
-  'Layers, and undo for every stroke',
-  'One payment, on every device your family owns',
-  'The Salon stays free and complete, forever',
-];
+const GETS = S.unlock.gets;
+const PRICE = '$5.99';
 
 const STENCIL: HennaDesign = { source: 'stencil', parts: ['gol', 'vines', 'cuff'] };
 
@@ -44,7 +40,7 @@ export default function Unlock() {
         <Pressable
           onPress={back}
           accessibilityRole="button"
-          accessibilityLabel="Close"
+          accessibilityLabel={S.common.close}
           style={({ pressed }) => ({
             position: 'absolute',
             top: insets.top + 10,
@@ -81,18 +77,18 @@ export default function Unlock() {
             </View>
           </View>
           <View style={{ flex: 1, paddingBottom: 4 }}>
-            <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 11.5, letterSpacing: 1, color: colors.plum }}>THE OTHER ROOM</Text>
+            <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 11.5, letterSpacing: 1, color: colors.plum }}>{S.unlock.otherRoom}</Text>
             <Text
               accessibilityRole="header"
               style={{ marginTop: 2, fontFamily: fonts.heading, fontSize: 34, lineHeight: 38, color: colors.plum, includeFontPadding: false }}
             >
-              The Studio
+              {S.common.theStudio}
             </Text>
             <View style={{ marginTop: 8, flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
               <Text style={{ fontFamily: fonts.heading, fontSize: 30, lineHeight: 34, color: colors.plum, includeFontPadding: false }}>
-                $5.99
+                {PRICE}
               </Text>
-              <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 14, color: colors.plum }}>once</Text>
+              <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 14, color: colors.plum }}>{S.unlock.once}</Text>
             </View>
           </View>
         </View>
@@ -133,19 +129,19 @@ export default function Unlock() {
           }}
         >
           <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 11.5, letterSpacing: 1, color: colors.plum }}>
-            WHAT YOU WILL NEVER SEE
+            {S.unlock.neverTitle}
           </Text>
           <Text style={{ marginTop: 6, fontFamily: fonts.heading, fontSize: 18, lineHeight: 22.5, color: colors.plum }}>
-            No ads. No subscription. No account. No internet needed.
+            {S.unlock.never}
           </Text>
           <Text style={{ marginTop: 4, fontFamily: fonts.bodyBold, fontSize: 12.5, lineHeight: 17.5, color: colors.muted }}>
-            Nothing a child taps can ever cost you money.
+            {S.unlock.neverNote}
           </Text>
         </View>
       </View>
 
       <View style={{ paddingTop: 14, paddingHorizontal: 18, paddingBottom: 26, gap: 10 }}>
-        <Button label="Unlock the Studio — $5.99" icon="unlock" height={58} fontSize={20} drop={4} onPress={back} />
+        <Button label={S.unlock.unlock(PRICE)} icon="unlock" height={58} fontSize={20} drop={4} onPress={back} />
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Pressable
             onPress={back}
@@ -153,7 +149,7 @@ export default function Unlock() {
             style={{ height: 44, justifyContent: 'center', paddingHorizontal: 4 }}
           >
             <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 14, color: colors.plum, textDecorationLine: 'underline' }}>
-              Restore a purchase
+              {S.unlock.restore}
             </Text>
           </Pressable>
           <Pressable
@@ -161,7 +157,7 @@ export default function Unlock() {
             accessibilityRole="button"
             style={{ height: 44, justifyContent: 'center', paddingHorizontal: 4 }}
           >
-            <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 14, color: colors.plum }}>Maybe later</Text>
+            <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 14, color: colors.plum }}>{S.unlock.later}</Text>
           </Pressable>
         </View>
       </View>

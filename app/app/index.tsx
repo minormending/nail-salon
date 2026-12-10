@@ -11,6 +11,7 @@ import { HennaHand } from '../src/components/HennaHand';
 import { IconButton } from '../src/components/IconButton';
 import { NailHand } from '../src/components/NailHand';
 import { Screen } from '../src/components/Screen';
+import { S } from '../src/i18n';
 import { emptyNailDesign, useStore, type HennaDesign } from '../src/state/store';
 import { border, colors, fonts } from '../src/theme';
 
@@ -143,7 +144,7 @@ export default function Home() {
               color: colors.muted,
             }}
           >
-            NAIL &amp; HENNA STUDIO
+            {S.home.tagline}
           </Text>
           <Text
             style={{
@@ -155,7 +156,7 @@ export default function Home() {
               includeFontPadding: false,
             }}
           >
-            Who's decorating today?
+            {S.home.who}
           </Text>
         </View>
 
@@ -163,10 +164,10 @@ export default function Home() {
           <RoomCard
             bg={colors.magenta}
             fg={colors.cream}
-            caps="FREE · EASY AS TAPPING"
-            title="The Salon"
-            quote="“You can't get it wrong.”"
-            blurb="Big bottles, stickers that land where you tap, henna that draws itself on."
+            caps={S.home.salonCaps}
+            title={S.common.theSalon}
+            quote={S.home.salonQuote}
+            blurb={S.home.salonBlurb}
             blurbFont={fonts.bodySemi}
             onPress={() => router.push('/salon/nails')}
           >
@@ -178,10 +179,10 @@ export default function Home() {
           <RoomCard
             bg={colors.turquoise}
             fg={colors.plum}
-            caps="FULL CONTROL · FREE WHILE IT'S NEW"
-            title="The Studio"
-            quote="“You can make anything.”"
-            blurb="A real henna cone, motif stamps, mirroring, layers and full undo."
+            caps={S.home.studioCaps}
+            title={S.common.theStudio}
+            quote={S.home.studioQuote}
+            blurb={S.home.studioBlurb}
             blurbFont={fonts.bodyBold}
             onPress={() => router.push('/studio')}
           >
@@ -195,7 +196,7 @@ export default function Home() {
 
         <View style={{ paddingTop: 22, paddingHorizontal: 18, flexDirection: 'row', gap: 12 }}>
           <Button
-            label="My hands"
+            label={S.common.myHands}
             icon="grid"
             drop={0}
             bg={colors.marigold}
@@ -207,7 +208,7 @@ export default function Home() {
             iconSize={22}
             size={56}
             radius={16}
-            accessibilityLabel="For grown-ups"
+            accessibilityLabel={S.home.forGrownUps}
             onPress={() => router.push('/gate?next=/parents')}
           />
         </View>
@@ -223,7 +224,7 @@ export default function Home() {
             color: colors.muted,
           }}
         >
-          You can swap rooms any time — nothing is locked to an age.
+          {S.home.swapNote}
         </Text>
       </ScrollView>
     </Screen>

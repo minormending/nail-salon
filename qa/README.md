@@ -26,6 +26,7 @@ Republish: `publish_files` with slug, base_version, `index.html` and every `game
 
 ## How the app side works
 
+- Languages: add `?lang=es` (or `pt-BR`, `hi-IN`) to the game page's URL to show the app in that language.
 - `app/src/dev/qa.ts`: `qaBuild()` is true only in an `EXPO_PUBLIC_QA=1` build; store and OTA builds compile the QA code
   away. `qaUi(key)` gives a screen its starting UI state (tool, mode, chosen hand, stage preview, filter).
 - `app/src/dev/fixtures.ts`: the catalogue of states (store state, route, params, UI state). Add a state here.

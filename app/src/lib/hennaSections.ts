@@ -1,4 +1,5 @@
 import hennaArt from '../art/henna.json';
+import { S } from '../i18n';
 import type { Section, SectionState } from '../state/store';
 
 /*
@@ -14,7 +15,13 @@ export type StyleInfo = { id: string; name: string };
 export const DIGIT_SECTIONS: Section[] = ['thumb', 'index', 'middle', 'ring', 'pinky'];
 
 export const SECTION_IDS = hennaArt.sections as Section[];
-export const STYLES = hennaArt.styles as Record<StyleGroup, StyleInfo[]>;
+/** The styles of each group, named in the UI language. */
+export const STYLES = Object.fromEntries(
+  Object.entries(hennaArt.styles).map(([g, list]) => [
+    g,
+    (list as StyleInfo[]).map((x) => ({ id: x.id, name: S.henna.styles[x.id] ?? x.name })),
+  ]),
+) as Record<StyleGroup, StyleInfo[]>;
 const DESIGNS = hennaArt.designs as Record<string, Record<string, string>>;
 const BOUNDS = hennaArt.designBounds as unknown as Record<string, Record<string, Rect>>;
 export const SECTION_HIT = hennaArt.sectionHit as unknown as Record<string, Rect>;
@@ -72,8 +79,8 @@ export function hennaName(s: Partial<Record<Section, SectionState>> | undefined)
   const f = fullSections(s);
   const back = styleName('gol', f.gol.style);
   const styles = new Set(DIGIT_SECTIONS.map((d) => f[d].style));
-  if (styles.size > 1) return `${back} & mixed fingers`;
-  return `${back} & ${styleName('index', f.index.style).toLowerCase()}`;
+  if (styles.size > 1) return S.henna.designName(back, null);
+  return S.henna.designName(back, styleName('index', f.index.style));
 }
 
 /*

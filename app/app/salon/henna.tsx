@@ -47,6 +47,7 @@ import {
   sectionsFromParts,
   type Sections,
 } from '../../src/lib/hennaSections';
+import { S } from '../../src/i18n';
 import { emptyHennaDesign, useStore, type HennaDesign, type Section } from '../../src/state/store';
 import { border, colors, fonts } from '../../src/theme';
 import { qaUi } from '../../src/dev/qa';
@@ -54,16 +55,10 @@ import { qaUi } from '../../src/dev/qa';
 /** What the child has chosen: a section, or "all fingers" (the five digits together). */
 type Sel = Section | 'fingers';
 
-const CHIPS: { id: Sel; name: string; verb: string }[] = [
-  { id: 'gol', name: 'Back of hand', verb: 'the back of hand' },
-  { id: 'fingers', name: 'All fingers', verb: 'all fingers' },
-  { id: 'thumb', name: 'Thumb', verb: 'the thumb' },
-  { id: 'index', name: 'Pointer', verb: 'the pointer' },
-  { id: 'middle', name: 'Middle', verb: 'the middle' },
-  { id: 'ring', name: 'Ring', verb: 'the ring' },
-  { id: 'pinky', name: 'Little', verb: 'the little' },
-  { id: 'cuff', name: 'Wrist', verb: 'the wrist' },
-];
+/** Each chip's name and its ink button ("Ink the thumb"). */
+const CHIPS: { id: Sel; name: string; ink: string }[] = (
+  ['gol', 'fingers', 'thumb', 'index', 'middle', 'ring', 'pinky', 'cuff'] as const
+).map((id) => ({ id, name: S.henna.parts[id], ink: S.henna.ink[id] }));
 const chipOf = (id: Sel) => CHIPS.find((c) => c.id === id) ?? CHIPS[0];
 const sectionsOf = (id: Sel): Section[] => (id === 'fingers' ? DIGIT_SECTIONS : [id]);
 
@@ -494,19 +489,19 @@ export default function SalonHenna() {
   const chosenStyle = chosenStyles.size === 1 ? [...chosenStyles][0] : null;
   const cardW = Math.max(56, Math.min(76, (winW - 28 - 4 * 6) / 5));
 
-  const hint = 'Pick a part and a design, then ink it';
+  const hint = S.henna.hint;
 
   return (
     <Screen>
       <TopBar
-        title="The Salon"
+        title={S.common.theSalon}
         backTo="/"
         right={
           <>
             <StartAgainButton onConfirm={reset} disabled={!!inking} undo={undoChip} />
             <IconButton
               icon="camera"
-              accessibilityLabel="Save a picture"
+              accessibilityLabel={S.common.savePicture}
               bg={colors.turquoise}
               onPress={savePicture}
               style={{ opacity: inkedCount ? 1 : 0.5 }}
@@ -599,7 +594,7 @@ export default function SalonHenna() {
             <View
               accessible
               accessibilityRole="button"
-              accessibilityLabel="Two hands with a henna design. Tap a part to choose it."
+              accessibilityLabel={S.henna.pairLabel}
               style={{ position: 'absolute', left: 0, top: 0, width: pairWidth(handW), height: handH }}
               onStartShouldSetResponder={() => true}
               onResponderTerminationRequest={() => true}
@@ -639,13 +634,13 @@ export default function SalonHenna() {
               includeFontPadding: false,
             }}
           >
-            {name} · both hands
+            {S.henna.bothHands(name)}
           </Text>
           <Text
             numberOfLines={1}
             style={{ marginLeft: 8, flexShrink: 0, fontFamily: fonts.bodyHeavy, fontSize: 13, color: colors.cream }}
           >
-            {groupsInked} of 3 inked
+            {S.henna.inkedCount(groupsInked)}
           </Text>
         </View>
 
@@ -653,7 +648,7 @@ export default function SalonHenna() {
           ref={chipRow}
           horizontal
           showsHorizontalScrollIndicator={false}
-          accessibilityLabel="Parts of the hand"
+          accessibilityLabel={S.henna.partsLabel}
           onLayout={(e) => (rowW.current = e.nativeEvent.layout.width)}
           style={{ flexGrow: 0, marginHorizontal: -14, marginBottom: 5 }}
           contentContainerStyle={{ paddingHorizontal: 14, gap: 8 }}
@@ -667,7 +662,7 @@ export default function SalonHenna() {
                 accessible
                 accessibilityRole="radio"
                 accessibilityState={{ checked: isSel }}
-                accessibilityLabel={`${c.name}${isDone ? ', inked' : ''}`}
+                accessibilityLabel={`${c.name}${isDone ? S.henna.inkedA11y : ''}`}
                 onLayout={(e) => (chipPos.current[c.id] = { x: e.nativeEvent.layout.x, w: e.nativeEvent.layout.width })}
                 onStartShouldSetResponder={() => true}
                 onResponderRelease={() => setSel(c.id)}
@@ -695,7 +690,7 @@ export default function SalonHenna() {
           horizontal
           showsHorizontalScrollIndicator={false}
           accessibilityRole="radiogroup"
-          accessibilityLabel="Designs"
+          accessibilityLabel={S.henna.designsLabel}
           style={{ flexGrow: 0, marginHorizontal: -14, marginBottom: 6 }}
           contentContainerStyle={{ paddingHorizontal: 14, gap: 6 }}
         >
@@ -714,7 +709,7 @@ export default function SalonHenna() {
 
         {done ? (
           <Button
-            label="Let it dry"
+            label={S.common.letItDry}
             icon="hourglass"
             trailingIcon="forward"
             height={48}
@@ -724,7 +719,7 @@ export default function SalonHenna() {
           />
         ) : (
           <Button
-            label={target === 'fingers' ? 'Ink all fingers' : `Ink ${chipOf(target ?? 'gol').verb}`}
+            label={chipOf(target ?? 'gol').ink}
             icon="cone"
             height={48}
             fontSize={18}

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 
 import { Screen } from '../src/components/Screen';
+import { S } from '../src/i18n';
 import { gatePassedRecently } from '../src/lib/gate';
 import { cancelReminder, scheduleReminder, stageAt } from '../src/lib/stain';
 import { useStore, type Settings } from '../src/state/store';
@@ -12,8 +13,8 @@ import { border, colors, fonts } from '../src/theme';
 const PRIVACY_URL = 'https://minormending.github.io/nail-salon/paisley/privacy.html';
 
 const SPEEDS: { id: Settings['speed']; name: string; note: string }[] = [
-  { id: 'real', name: 'Real life', note: 'About two days' },
-  { id: 'quick', name: 'Quick', note: 'About two hours' },
+  { id: 'real', name: S.parents.realName, note: S.parents.realNote },
+  { id: 'quick', name: S.parents.quickName, note: S.parents.quickNote },
 ];
 
 /** Cancels every pending reminder and forgets its id. */
@@ -119,12 +120,12 @@ export default function Parents() {
             includeFontPadding: false,
           }}
         >
-          For grown-ups
+          {S.parents.title}
         </Text>
         <Pressable
           onPress={done}
           accessibilityRole="button"
-          accessibilityLabel="Done"
+          accessibilityLabel={S.common.done}
           style={({ pressed }) => ({
             height: 46,
             paddingHorizontal: 16,
@@ -138,7 +139,7 @@ export default function Parents() {
           })}
         >
           <Text style={{ fontFamily: fonts.heading, fontSize: 16, color: colors.plum, includeFontPadding: false, paddingTop: 2 }}>
-            Done
+            {S.common.done}
           </Text>
         </Pressable>
       </View>
@@ -149,7 +150,7 @@ export default function Parents() {
       >
         <Section>
           <Text style={[caps, { paddingTop: 10, paddingHorizontal: 14, paddingBottom: 4 }]} accessibilityRole="header">
-            REMINDERS
+            {S.parents.reminders}
           </Text>
           <View
             style={{
@@ -164,15 +165,15 @@ export default function Parents() {
             }}
           >
             <View style={{ flex: 1 }}>
-              <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 15, color: colors.plum }}>Henna reminder</Text>
+              <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 15, color: colors.plum }}>{S.parents.hennaReminder}</Text>
               <Text style={{ fontFamily: fonts.bodySemi, fontSize: 12, lineHeight: 16.2, color: colors.muted }}>
-                One notification when a stain reaches its deepest
+                {S.parents.reminderNote}
               </Text>
             </View>
             <Switch
               value={settings.remind}
               onValueChange={setRemind}
-              accessibilityLabel="Henna reminder"
+              accessibilityLabel={S.parents.hennaReminder}
               trackColor={{ false: colors.rule, true: colors.plum }}
               thumbColor={colors.cream}
               ios_backgroundColor={colors.rule}
@@ -182,7 +183,7 @@ export default function Parents() {
 
         <Section style={{ paddingTop: 10, paddingHorizontal: 14, paddingBottom: 14 }}>
           <Text style={caps} accessibilityRole="header">
-            HOW FAST HENNA DARKENS
+            {S.parents.speedTitle}
           </Text>
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
             {SPEEDS.map((s) => {
@@ -223,21 +224,19 @@ export default function Parents() {
             accessibilityRole="header"
             style={{ fontFamily: fonts.heading, fontSize: 19, lineHeight: 24, color: colors.plum, includeFontPadding: false }}
           >
-            Why there is no black henna
+            {S.parents.blackTitle}
           </Text>
           <Text style={{ marginTop: 6, fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 19.5, color: colors.plum }}>
-            Real henna only ever stains orange to reddish-brown. “Black henna” is henna mixed with PPD, a hair dye that is not
-            allowed on skin and can cause lasting allergic reactions — most often in children. Paisley never shows it as a
-            colour.
+            {S.parents.blackBody}
           </Text>
         </Section>
 
         <Section style={{ paddingTop: 10, paddingHorizontal: 14, paddingBottom: 14 }}>
           <Text style={caps} accessibilityRole="header">
-            PURCHASES
+            {S.parents.purchases}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 8 }}>
-            <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 15, color: colors.plum }}>The Studio</Text>
+            <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 15, color: colors.plum }}>{S.common.theStudio}</Text>
             <View
               style={{
                 paddingVertical: 4,
@@ -248,11 +247,11 @@ export default function Parents() {
                 backgroundColor: colors.creamDeep,
               }}
             >
-              <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 12, color: colors.plum }}>Open — free while it's new</Text>
+              <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 12, color: colors.plum }}>{S.parents.studioOpen}</Text>
             </View>
           </View>
           <Text style={{ marginTop: 10, fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 19.5, color: colors.plum }}>
-            When the Studio becomes a one-time unlock, it stays open on this device for families who already have it.
+            {S.parents.studioNote}
           </Text>
         </Section>
 
@@ -267,21 +266,21 @@ export default function Parents() {
             color: colors.muted,
           }}
         >
-          No account. No ads. No tracking. Pictures stay on this device unless you send them.
+          {S.parents.privacyLine}
         </Text>
         <View style={{ alignItems: 'center', gap: 2 }}>
           <Pressable
             onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})}
             accessibilityRole="link"
-            accessibilityLabel="Privacy policy"
+            accessibilityLabel={S.parents.privacyPolicy}
             style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 8 }}
           >
             <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 14, color: colors.magenta, textDecorationLine: 'underline' }}>
-              Privacy policy
+              {S.parents.privacyPolicy}
             </Text>
           </Pressable>
           {version ? (
-            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 12, color: colors.muted }}>Paisley version {version}</Text>
+            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 12, color: colors.muted }}>{S.parents.version(version)}</Text>
           ) : null}
         </View>
       </ScrollView>

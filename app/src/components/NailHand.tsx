@@ -22,6 +22,7 @@ import Svg, {
 } from 'react-native-svg';
 
 import vectors from '../art/handVectors.json';
+import { S } from '../i18n';
 import nails from '../art/nails.json';
 import { NAIL_ORDER, lookOf, nailKey, nailSpokenName, sameNail, withLook, type NailRef } from '../lib/nailNames';
 import { DIGITS, handNails, lookShape, type Digit, type Hand, type NailDesign, type NailLook, type ToneId } from '../state/store';
@@ -426,30 +427,30 @@ export function newSticker(kind: string, digit: Digit, shape: string, x: number,
 /* ------------------------------------------------------------------ stickers */
 
 export const STICKERS = [
-  { kind: 'gem', name: 'Gem' },
-  { kind: 'star', name: 'Star' },
-  { kind: 'heart', name: 'Heart' },
-  { kind: 'flower', name: 'Flower' },
-  { kind: 'moon', name: 'Moon' },
-  { kind: 'pearl', name: 'Pearl' },
-  { kind: 'sun', name: 'Sun' },
-  { kind: 'rainbow', name: 'Rainbow' },
-  { kind: 'cloud', name: 'Cloud' },
-  { kind: 'butterfly', name: 'Butterfly' },
-  { kind: 'bow', name: 'Bow' },
-  { kind: 'crown', name: 'Crown' },
-  { kind: 'cherry', name: 'Cherry' },
-  { kind: 'strawberry', name: 'Strawberry' },
-  { kind: 'icecream', name: 'Ice cream' },
-  { kind: 'cupcake', name: 'Cupcake' },
-  { kind: 'paw', name: 'Paw print' },
-  { kind: 'cat', name: 'Cat' },
-  { kind: 'note', name: 'Music note' },
-  { kind: 'bolt', name: 'Lightning bolt' },
-  { kind: 'sparkle', name: 'Sparkle' },
-  { kind: 'leaf', name: 'Leaf' },
-  { kind: 'snowflake', name: 'Snowflake' },
-  { kind: 'shell', name: 'Shell' },
+  { kind: 'gem', name: S.stickers.gem },
+  { kind: 'star', name: S.stickers.star },
+  { kind: 'heart', name: S.stickers.heart },
+  { kind: 'flower', name: S.stickers.flower },
+  { kind: 'moon', name: S.stickers.moon },
+  { kind: 'pearl', name: S.stickers.pearl },
+  { kind: 'sun', name: S.stickers.sun },
+  { kind: 'rainbow', name: S.stickers.rainbow },
+  { kind: 'cloud', name: S.stickers.cloud },
+  { kind: 'butterfly', name: S.stickers.butterfly },
+  { kind: 'bow', name: S.stickers.bow },
+  { kind: 'crown', name: S.stickers.crown },
+  { kind: 'cherry', name: S.stickers.cherry },
+  { kind: 'strawberry', name: S.stickers.strawberry },
+  { kind: 'icecream', name: S.stickers.icecream },
+  { kind: 'cupcake', name: S.stickers.cupcake },
+  { kind: 'paw', name: S.stickers.paw },
+  { kind: 'cat', name: S.stickers.cat },
+  { kind: 'note', name: S.stickers.note },
+  { kind: 'bolt', name: S.stickers.bolt },
+  { kind: 'sparkle', name: S.stickers.sparkle },
+  { kind: 'leaf', name: S.stickers.leaf },
+  { kind: 'snowflake', name: S.stickers.snowflake },
+  { kind: 'shell', name: S.stickers.shell },
 ] as const;
 
 /** How far each sticker reaches from its middle (glyph units, outline included), for fitting it inside a nail. */
@@ -1362,7 +1363,7 @@ export function NailHand({ design, tone, width, hands = 'both' }: Props) {
         tone={tone}
         hands={hands}
         width={width}
-        label={hands === 'both' ? 'Two hands with painted nails' : 'A hand with painted nails'}
+        label={hands === 'both' ? S.nails.pairLabel : S.nails.handLabel}
       />
     </View>
   );
@@ -2386,7 +2387,7 @@ export function ZoomHand({ design, tone, width, zoom, shift = 0, view, toolFrom,
           width={width}
           logicalWidth={width}
           arm={CHAIR_ARM}
-          label={zoom ? `Close up of the ${nailSpokenName(zoom).toLowerCase()} nail` : 'Two hands with painted nails. Tap a nail to look closer.'}
+          label={zoom ? S.nails.closeUp(nailSpokenName(zoom)) : S.nails.pairHint}
         />
       </View>
       {!win && layers({ x0: span.x0, y0: VB[1], k: scale, ss: OVERLAY_SS })}
@@ -2408,7 +2409,7 @@ export function ZoomHand({ design, tone, width, zoom, shift = 0, view, toolFrom,
             key={nailKey(n)}
             onPress={() => (sameNail(n, zoom) ? onNailTap?.(nailFrame(n.digit, shapeOf(n)).centre) : onNailPress(n))}
             accessibilityRole="button"
-            accessibilityLabel={`${nailSpokenName(n)} nail`}
+            accessibilityLabel={S.nails.nailA11y(nailSpokenName(n))}
             accessibilityState={{ selected: sameNail(zoom, n) }}
             style={{
               position: 'absolute',
@@ -2482,10 +2483,10 @@ const NAIL_ICON =
 
 /** The four patterns, with the colour their little button nail is painted in. */
 export const PATTERNS: { id: NailLook['pattern']; name: string; color: string }[] = [
-  { id: 'plain', name: 'Plain', color: colors.magentaBright },
-  { id: 'dots', name: 'Dots', color: colors.magentaBright },
-  { id: 'stripes', name: 'Stripes', color: colors.turquoise },
-  { id: 'french', name: 'French', color: colors.blush },
+  { id: 'plain', name: S.patterns.plain, color: colors.magentaBright },
+  { id: 'dots', name: S.patterns.dots, color: colors.magentaBright },
+  { id: 'stripes', name: S.patterns.stripes, color: colors.turquoise },
+  { id: 'french', name: S.patterns.french, color: colors.blush },
 ];
 
 /** A little nail showing what a pattern looks like, for the Pattern buttons. */

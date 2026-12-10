@@ -11,62 +11,22 @@ import { Screen } from '../../src/components/Screen';
 import { armFor, fitPair, pairRaise } from '../../src/lib/henna';
 import { STAGE_COLOR, stageAt, type StainStage } from '../../src/lib/stain';
 import { useStore, type HennaDesign } from '../../src/state/store';
+import { S, clockTime, shortDay } from '../../src/i18n';
 import { border, colors, fonts } from '../../src/theme';
 import { qaUi } from '../../src/dev/qa';
 
-const STAGES: { id: StainStage; name: string; short: string; when: string; alt: string; body: string }[] = [
-  {
-    id: 'paste',
-    name: 'Paste',
-    short: 'at first',
-    when: 'STILL WET',
-    alt: 'Fresh henna paste, nearly black-green',
-    body: 'Fresh paste is dark and earthy. Keep it on while it dries — the longer it stays, the deeper the stain.',
-  },
-  {
-    id: 'orange',
-    name: 'Orange',
-    short: 'flakes off',
-    when: 'FLAKED OFF',
-    alt: 'Bright orange henna stain',
-    body: 'When the dry paste flakes away, the stain underneath is bright orange. That is exactly right.',
-  },
-  {
-    id: 'red',
-    name: 'Red',
-    short: 'tomorrow',
-    when: 'DARKENING',
-    alt: 'Henna darkening to red',
-    body: 'Overnight it turns red, then keeps darkening — even while the app is closed.',
-  },
-  {
-    id: 'brown',
-    name: 'Deepest',
-    short: 'day 2',
-    when: 'DEEPEST',
-    alt: 'Deep reddish-brown henna stain',
-    body: 'Deep reddish-brown — as dark as real henna gets. Over the next two weeks it slowly fades.',
-  },
-];
+const STAGES: { id: StainStage; name: string; short: string; when: string; alt: string; body: string }[] = (
+  ['paste', 'orange', 'red', 'brown'] as const
+).map((id) => ({ id, ...S.stain.stages[id] }));
 
 const ALL_PARTS: HennaDesign = { source: 'stencil', parts: ['gol', 'vines', 'cuff'] };
 
 /** "started today, 4:10 pm" / "started yesterday, …" / "started Mon 3 Nov, …" */
 function startedText(startedAt: number, now: number): string {
-  const d = new Date(startedAt);
-  const h = d.getHours();
-  const time = `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
   const day0 = (t: number) => new Date(t).setHours(0, 0, 0, 0);
   const diff = Math.round((day0(now) - day0(startedAt)) / 86400000);
-  let when: string;
-  if (diff <= 0) when = 'today';
-  else if (diff === 1) when = 'yesterday';
-  else {
-    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    when = `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}`;
-  }
-  return `started ${when}, ${time}`;
+  const when = diff <= 0 ? S.stain.today : diff === 1 ? S.stain.yesterday : shortDay(startedAt);
+  return S.stain.started(when, clockTime(startedAt));
 }
 
 export default function Stain() {
@@ -105,13 +65,13 @@ export default function Stain() {
     return (
       <Screen>
         <View style={{ height: 60, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14 }}>
-          <IconButton icon="back" accessibilityLabel="Back to my hands" onPress={goGallery} />
+          <IconButton icon="back" accessibilityLabel={S.stain.back} onPress={goGallery} />
         </View>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 28 }}>
           <Text style={{ fontFamily: fonts.heading, fontSize: 24, color: colors.plum, textAlign: 'center' }}>
-            That henna isn't here any more
+            {S.stain.missing}
           </Text>
-          <Button label="My hands" icon="grid" bg={colors.cream} drop={0} onPress={goGallery} />
+          <Button label={S.common.myHands} icon="grid" bg={colors.cream} drop={0} onPress={goGallery} />
         </View>
       </Screen>
     );
@@ -144,14 +104,14 @@ export default function Stain() {
   return (
     <Screen>
       <View style={{ height: 60, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14 }}>
-        <IconButton icon="back" accessibilityLabel="Back to my hands" onPress={goGallery} />
+        <IconButton icon="back" accessibilityLabel={S.stain.back} onPress={goGallery} />
         <View style={{ flex: 1, marginLeft: 4 }}>
           <Text
             accessibilityRole="header"
             numberOfLines={1}
             style={{ fontFamily: fonts.heading, fontSize: 27, lineHeight: 30, color: colors.plum, includeFontPadding: false }}
           >
-            Watch it darken
+            {S.stain.title}
           </Text>
           <Text numberOfLines={1} style={{ marginTop: 2, fontFamily: fonts.bodyBold, fontSize: 12, color: colors.muted }}>
             {item.name}
@@ -202,7 +162,7 @@ export default function Stain() {
             }}
           />
           <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 12, color: colors.plum }}>
-            {isPreview ? 'PREVIEW' : 'NOW'} · {shown.when}
+            {isPreview ? S.stain.preview : S.stain.now} · {shown.when}
           </Text>
         </View>
         <View style={{ marginBottom: fit.raise - fit.bleed }} accessible accessibilityLabel={shown.alt}>
@@ -211,7 +171,7 @@ export default function Stain() {
       </View>
 
       <View style={{ paddingTop: 14, paddingHorizontal: 16, paddingBottom: Math.max(22, insets.bottom) }}>
-        <View accessibilityLabel="How the stain changes" style={{ flexDirection: 'row', gap: 7 }}>
+        <View accessibilityLabel={S.stain.stagesLabel} style={{ flexDirection: 'row', gap: 7 }}>
           {STAGES.map((st) => {
             const on = st.id === shownId;
             const live = st.id === current;
@@ -221,7 +181,7 @@ export default function Stain() {
                 onPress={() => onChip(st.id)}
                 accessibilityRole="button"
                 accessibilityState={{ selected: on }}
-                accessibilityLabel={`${st.name}${live ? ', now' : ''}${on && !live ? ', preview' : ''}`}
+                accessibilityLabel={`${st.name}${live ? S.stain.nowA11y : ''}${on && !live ? S.stain.previewA11y : ''}`}
                 style={{
                   flex: 1,
                   height: 64,
@@ -248,7 +208,7 @@ export default function Stain() {
                   {st.name}
                 </Text>
                 <Text style={{ fontFamily: fonts.bodyBold, fontSize: 10.5, lineHeight: 11, color: colors.muted }}>
-                  {live ? 'now' : st.short}
+                  {live ? S.stain.nowShort : st.short}
                 </Text>
               </Pressable>
             );
@@ -286,15 +246,16 @@ export default function Stain() {
           >
             <Icon name="bell" size={22} color={colors.plum} />
             <Text style={{ flex: 1, fontFamily: fonts.bodyBold, fontSize: 12.5, lineHeight: 17.5, color: colors.plum }}>
-              We'll send <Text style={{ fontFamily: fonts.bodyHeavy }}>one</Text> reminder when it reaches its deepest
-              colour. Grown-ups can turn it off.
+              {S.stain.remindBefore}
+              <Text style={{ fontFamily: fonts.bodyHeavy }}>{S.stain.remindOne}</Text>
+              {S.stain.remindAfter}
             </Text>
           </View>
         ) : null}
 
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
           <Button
-            label="My hands"
+            label={S.common.myHands}
             icon="grid"
             bg={colors.cream}
             height={54}
@@ -304,7 +265,7 @@ export default function Stain() {
             onPress={goGallery}
           />
           <Button
-            label="Save a picture"
+            label={S.common.savePicture}
             icon="camera"
             height={54}
             fontSize={17}

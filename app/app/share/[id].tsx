@@ -8,16 +8,17 @@ import { NailHand } from '../../src/components/NailHand';
 import { Screen } from '../../src/components/Screen';
 import { TopBar } from '../../src/components/TopBar';
 import { VB_H, VB_W } from '../../src/lib/henna';
+import { S } from '../../src/i18n';
 import { savePicture } from '../../src/lib/pictures';
 import { stageAt } from '../../src/lib/stain';
 import { useStore } from '../../src/state/store';
 import { border, colors, fonts } from '../../src/theme';
 
 const FRAMES = [
-  { id: 'marigold', name: 'Marigold', bg: '#F5A623', ink: '#40163C' },
-  { id: 'blush', name: 'Blush', bg: '#F4B6C2', ink: '#40163C' },
-  { id: 'sky', name: 'Sky', bg: '#16A0BD', ink: '#40163C' },
-  { id: 'plum', name: 'Plum', bg: '#40163C', ink: '#FFF3DC' },
+  { id: 'marigold', name: S.share.frames.marigold, bg: '#F5A623', ink: '#40163C' },
+  { id: 'blush', name: S.share.frames.blush, bg: '#F4B6C2', ink: '#40163C' },
+  { id: 'sky', name: S.share.frames.sky, bg: '#16A0BD', ink: '#40163C' },
+  { id: 'plum', name: S.share.frames.plum, bg: '#40163C', ink: '#FFF3DC' },
 ] as const;
 type FrameId = (typeof FRAMES)[number]['id'];
 
@@ -39,10 +40,10 @@ export default function Share() {
   if (!item) {
     return (
       <Screen>
-        <TopBar title="Save a picture" />
+        <TopBar title={S.common.savePicture} />
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28 }}>
           <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.muted, textAlign: 'center' }}>
-            That hand isn't in My hands any more.
+            {S.share.missing}
           </Text>
         </View>
       </Screen>
@@ -54,7 +55,7 @@ export default function Share() {
   const now = Date.now();
   const caption =
     item.kind === 'henna' && item.startedAt != null
-      ? `DAY ${1 + Math.floor(Math.max(0, now - item.startedAt) / DAY)} · PAISLEY`
+      ? S.share.dayCaption(1 + Math.floor(Math.max(0, now - item.startedAt) / DAY))
       : 'PAISLEY';
 
   const save = async (): Promise<boolean> => {
@@ -67,7 +68,7 @@ export default function Share() {
       return true;
     } catch (e) {
       console.warn('savePicture failed', e);
-      Alert.alert("That didn't save", 'Something went wrong. Please try again.');
+      Alert.alert(S.share.failTitle, S.share.failBody);
       return false;
     } finally {
       setBusy(false);
@@ -80,7 +81,7 @@ export default function Share() {
 
   return (
     <Screen>
-      <TopBar title="Save a picture" />
+      <TopBar title={S.common.savePicture} />
 
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 6, paddingBottom: 10 }}>
         {/* the tilt and hard drop live outside the captured card, so the saved picture is straight */}
@@ -173,7 +174,7 @@ export default function Share() {
           accessibilityRole="header"
           style={{ marginBottom: 8, fontFamily: fonts.heading, fontSize: 18, lineHeight: 24, color: colors.plum, includeFontPadding: false }}
         >
-          Frame
+          {S.share.frame}
         </Text>
         <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
           {FRAMES.map((f) => {
@@ -183,7 +184,7 @@ export default function Share() {
                 key={f.id}
                 onPress={() => setFrameId(f.id)}
                 accessibilityRole="button"
-                accessibilityLabel={`${f.name} frame`}
+                accessibilityLabel={S.share.frameLabel(f.name)}
                 accessibilityState={{ selected: on }}
                 style={{
                   flex: 1,
@@ -208,7 +209,7 @@ export default function Share() {
         </View>
 
         <Button
-          label={saved ? 'Saved to My hands' : 'Save to My hands'}
+          label={saved ? S.share.saved : S.common.saveToMyHands}
           icon={saved ? 'check' : 'save'}
           height={56}
           fontSize={19}
@@ -216,7 +217,7 @@ export default function Share() {
           onPress={save}
         />
         <Button
-          label="Send it — a grown-up helps"
+          label={S.share.send}
           icon="lock"
           bg={colors.cream}
           height={52}

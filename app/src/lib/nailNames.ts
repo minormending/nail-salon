@@ -1,38 +1,33 @@
+import { S } from '../i18n';
 import type { Digit, Hand, NailDesign, NailLook } from '../state/store';
 import { isSpecial } from './polish';
 import { BARE_NAIL, DIGITS, HANDS, handNails, lookShape } from '../state/store';
 
 /** The polish bottles in the Salon: 14 colours, then three specials (rainbow, two glitters; `hex` is their id). */
 export const BOTTLES: { name: string; hex: string }[] = [
-  { name: 'Magenta', hex: '#D81E5B' },
-  { name: 'Red', hex: '#E53935' },
-  { name: 'Orange', hex: '#F57C00' },
-  { name: 'Marigold', hex: '#F5A623' },
-  { name: 'Sunshine', hex: '#FDD835' },
-  { name: 'Mint', hex: '#7FD6B5' },
-  { name: 'Leaf', hex: '#0E8A6E' },
-  { name: 'Sky', hex: '#64B5F6' },
-  { name: 'Turquoise', hex: '#16A0BD' },
-  { name: 'Lavender', hex: '#B39DDB' },
-  { name: 'Purple', hex: '#7B1FA2' },
-  { name: 'Plum', hex: '#40163C' },
-  { name: 'Blush', hex: '#F4B6C2' },
-  { name: 'Clear', hex: '#FFFFFF' },
-  { name: 'Rainbow', hex: 'rainbow' },
-  { name: 'Gold glitter', hex: 'glitter-gold' },
-  { name: 'Pink glitter', hex: 'glitter-pink' },
+  { name: S.bottles['#D81E5B'], hex: '#D81E5B' },
+  { name: S.bottles['#E53935'], hex: '#E53935' },
+  { name: S.bottles['#F57C00'], hex: '#F57C00' },
+  { name: S.bottles['#F5A623'], hex: '#F5A623' },
+  { name: S.bottles['#FDD835'], hex: '#FDD835' },
+  { name: S.bottles['#7FD6B5'], hex: '#7FD6B5' },
+  { name: S.bottles['#0E8A6E'], hex: '#0E8A6E' },
+  { name: S.bottles['#64B5F6'], hex: '#64B5F6' },
+  { name: S.bottles['#16A0BD'], hex: '#16A0BD' },
+  { name: S.bottles['#B39DDB'], hex: '#B39DDB' },
+  { name: S.bottles['#7B1FA2'], hex: '#7B1FA2' },
+  { name: S.bottles['#40163C'], hex: '#40163C' },
+  { name: S.bottles['#F4B6C2'], hex: '#F4B6C2' },
+  { name: S.bottles['#FFFFFF'], hex: '#FFFFFF' },
+  { name: S.bottles['rainbow'], hex: 'rainbow' },
+  { name: S.bottles['glitter-gold'], hex: 'glitter-gold' },
+  { name: S.bottles['glitter-pink'], hex: 'glitter-pink' },
 ];
 
 /** The six shapes the Salon offers (the Studio has all fifteen), in the canvas order. */
 export const SALON_SHAPES = ['almond', 'oval', 'round', 'square', 'ballerina', 'natural'] as const;
 
-export const FINGER_NAMES: Record<Digit, string> = {
-  thumb: 'Thumb',
-  index: 'Pointer finger',
-  middle: 'Middle finger',
-  ring: 'Ring finger',
-  pinky: 'Little finger',
-};
+export const FINGER_NAMES = S.fingers as Record<Digit, string>;
 
 /** One of the ten nails: which hand, which finger. */
 export type NailRef = { hand: Hand; digit: Digit };
@@ -53,14 +48,14 @@ export const sameNail = (a: NailRef | null | undefined, b: NailRef | null | unde
 
 export const nailKey = (r: NailRef) => `${r.hand}:${r.digit}`;
 
-/** "LEFT · RING FINGER" for the chip on the zoomed canvas. */
+/** "LEFT · RING FINGER" (in the UI language) for the chip on the zoomed canvas. */
 export function nailChipLabel(r: NailRef): string {
-  return `${r.hand.toUpperCase()} · ${FINGER_NAMES[r.digit].toUpperCase()}`;
+  return S.nails.chip(r.hand, r.digit);
 }
 
 /** "Left ring finger" for screen readers. */
 export function nailSpokenName(r: NailRef): string {
-  return `${capitalise(r.hand)} ${FINGER_NAMES[r.digit].toLowerCase()}`;
+  return S.nails.spoken(r.hand, r.digit);
 }
 
 /** The look on one of the ten nails. */
@@ -87,26 +82,9 @@ export function nailFromParam(v: string | undefined): NailRef | null {
   return digit && HANDS.includes(hand) ? { hand, digit } : null;
 }
 
-const PLURALS: Record<string, string> = {
-  almond: 'almonds',
-  oval: 'ovals',
-  round: 'rounds',
-  'round long': 'long rounds',
-  square: 'squares',
-  ballerina: 'ballerinas',
-  natural: 'naturals',
-  pointed: 'points',
-  stiletto: 'stilettos',
-  'arrow head': 'arrowheads',
-  edge: 'edges',
-  'rock peak': 'rock peaks',
-  lipstick: 'lipsticks',
-  flare: 'flares',
-  trapeze: 'trapezes',
-};
-
-export function shapePlural(shape: string): string {
-  return PLURALS[shape] ?? `${shape}s`;
+/** A nail shape's name in the UI language ("Almond"). */
+export function shapeName(shape: string): string {
+  return S.shapes[shape] ?? capitalise(shape);
 }
 
 export function capitalise(s: string): string {
@@ -158,13 +136,13 @@ export function nailName(design: NailDesign): string {
     if (!counts.has(name)) order.push(name);
     counts.set(name, (counts.get(name) ?? 0) + 1);
   }
-  if (!order.length) return 'Bare nails';
+  if (!order.length) return S.nails.bare;
   let colour = order[0];
-  if (order.length >= 3) colour = 'Rainbow';
+  if (order.length >= 3) colour = S.bottles.rainbow;
   else {
     for (const name of order) if ((counts.get(name) ?? 0) > (counts.get(colour) ?? 0)) colour = name;
   }
   let shape = shapeOrder[0];
   for (const sh of shapeOrder) if ((shapes.get(sh) ?? 0) > (shapes.get(shape) ?? 0)) shape = sh;
-  return `${colour} ${shapePlural(shape)}`;
+  return S.nails.designName(colour, shape);
 }

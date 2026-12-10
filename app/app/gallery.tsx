@@ -9,6 +9,7 @@ import { Icon, type IconName } from '../src/components/Icon';
 import { IconButton } from '../src/components/IconButton';
 import { NailHand } from '../src/components/NailHand';
 import { Screen } from '../src/components/Screen';
+import { S, shortDate, weekdayName } from '../src/i18n';
 import { PAIR_SPAN, VB_H, VB_W } from '../src/lib/henna';
 import { deletePicture } from '../src/lib/pictures';
 import { cancelReminder, deepestAt, stageAt } from '../src/lib/stain';
@@ -18,15 +19,12 @@ import { qaUi } from '../src/dev/qa';
 
 type Filter = 'all' | 'henna' | 'nails';
 const FILTERS: { id: Filter; name: string; icon: IconName }[] = [
-  { id: 'all', name: 'Everything', icon: 'grid' },
-  { id: 'henna', name: 'Henna', icon: 'henna' },
-  { id: 'nails', name: 'Nails', icon: 'nails' },
+  { id: 'all', name: S.gallery.everything, icon: 'grid' },
+  { id: 'henna', name: S.gallery.henna, icon: 'henna' },
+  { id: 'nails', name: S.gallery.nails, icon: 'nails' },
 ];
 
 const DAY = 24 * 60 * 60 * 1000;
-const NUMBER_WORDS = [
-  'Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve',
-];
 
 function startOfDay(t: number): number {
   const d = new Date(t);
@@ -34,51 +32,42 @@ function startOfDay(t: number): number {
   return d.getTime();
 }
 
-function weekday(t: number): string {
-  return new Date(t).toLocaleDateString('en-US', { weekday: 'long' });
-}
+const weekday = weekdayName;
 
 /** "Saved today" / "Yesterday" / a weekday this week / a date. */
 function savedWhen(createdAt: number, now: number): string {
   const days = Math.round((startOfDay(now) - startOfDay(createdAt)) / DAY);
-  if (days <= 0) return 'Saved today';
-  if (days === 1) return 'Yesterday';
+  if (days <= 0) return S.gallery.savedToday;
+  if (days === 1) return S.gallery.yesterday;
   if (days < 7) return weekday(createdAt);
   const sameYear = new Date(createdAt).getFullYear() === new Date(now).getFullYear();
-  return new Date(createdAt).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    ...(sameYear ? {} : { year: 'numeric' }),
-  });
+  return shortDate(createdAt, !sameYear);
 }
 
 function hennaWhen(item: Item, now: number, speed: 'real' | 'quick'): { text: string; chip: string } {
   const { stage } = stageAt(item, now, speed);
-  if (item.startedAt == null || stage === 'paste') return { text: 'Paste · drying', chip: colors.white };
+  if (item.startedAt == null || stage === 'paste') return { text: S.gallery.pasteDrying, chip: colors.white };
   if (stage === 'brown') {
     const day = 1 + Math.floor(Math.max(0, now - item.startedAt) / DAY);
-    return { text: `Day ${day} · deepest`, chip: colors.blush };
+    return { text: S.gallery.dayDeepest(day), chip: colors.blush };
   }
   const ready = deepestAt(item.startedAt, speed);
   const days = Math.round((startOfDay(ready) - startOfDay(now)) / DAY);
-  const when = days <= 0 ? 'today' : days === 1 ? 'tomorrow' : weekday(ready);
-  return { text: `Darkening · ready ${when}`, chip: colors.marigold };
+  const when = days <= 0 ? S.gallery.today : days === 1 ? S.gallery.tomorrow : weekday(ready);
+  return { text: S.gallery.readyWhen(when), chip: colors.marigold };
 }
 
-function countText(n: number): string {
-  const word = n <= 12 ? NUMBER_WORDS[n] : String(n);
-  return `${word} saved · henna keeps changing after you leave`;
-}
+const countText = (n: number): string => S.gallery.count(n);
 
 function confirmRemove(name: string, onRemove: () => void) {
-  const title = 'Take this hand out of My hands?';
+  const title = S.gallery.removeTitle;
   if (Platform.OS === 'web') {
     if (typeof window !== 'undefined' && window.confirm(`${title}\n${name}`)) onRemove();
     return;
   }
   Alert.alert(title, name, [
-    { text: 'Keep it', style: 'cancel' },
-    { text: 'Take it out', style: 'destructive', onPress: onRemove },
+    { text: S.gallery.keepIt, style: 'cancel' },
+    { text: S.gallery.takeItOut, style: 'destructive', onPress: onRemove },
   ]);
 }
 
@@ -132,16 +121,16 @@ export default function Gallery() {
   return (
     <Screen>
       <View style={{ height: 64, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16 }}>
-        <IconButton icon="back" accessibilityLabel="Back to home" onPress={goBack} />
+        <IconButton icon="back" accessibilityLabel={S.gallery.backHome} onPress={goBack} />
         <View style={{ flex: 1 }}>
           <Text
             accessibilityRole="header"
             style={{ fontFamily: fonts.heading, fontSize: 28, lineHeight: 32, color: colors.plum, includeFontPadding: false }}
           >
-            My hands
+            {S.common.myHands}
           </Text>
           <Text style={{ marginTop: 2, fontFamily: fonts.bodyBold, fontSize: 12, color: colors.muted }}>
-            {items.length === 0 ? 'Nothing saved yet' : countText(items.length)}
+            {items.length === 0 ? S.gallery.nothingSaved : countText(items.length)}
           </Text>
         </View>
       </View>
@@ -185,15 +174,15 @@ export default function Gallery() {
             <Icon name={items.length === 0 ? 'hand' : FILTERS.find((f) => f.id === filter)!.icon} size={44} color={colors.muted} />
             <Text style={{ fontFamily: fonts.heading, fontSize: 22, lineHeight: 28, color: colors.plum, textAlign: 'center' }}>
               {items.length === 0
-                ? 'Nothing here yet'
+                ? S.gallery.emptyAll
                 : filter === 'henna'
-                  ? 'No henna yet'
-                  : 'No nails yet'}
+                  ? S.gallery.emptyHenna
+                  : S.gallery.emptyNails}
             </Text>
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, lineHeight: 20, color: colors.muted, textAlign: 'center' }}>
               {items.length === 0
-                ? 'Decorate a hand and it will wait for you here.'
-                : 'Start a new hand and it will show up here.'}
+                ? S.gallery.emptyAllBody
+                : S.gallery.emptyFilterBody}
             </Text>
           </View>
         ) : (
@@ -211,8 +200,8 @@ export default function Gallery() {
                   delayLongPress={500}
                   accessibilityRole="button"
                   accessibilityLabel={`${item.name}. ${when.text}`}
-                  accessibilityHint="Long press to take it out of My hands"
-                  accessibilityActions={[{ name: 'longpress', label: 'Take it out' }]}
+                  accessibilityHint={S.gallery.longPressHint}
+                  accessibilityActions={[{ name: 'longpress', label: S.gallery.takeItOut }]}
                   onAccessibilityAction={(e) => {
                     if (e.nativeEvent.actionName === 'longpress') remove(item);
                   }}
@@ -290,7 +279,7 @@ export default function Gallery() {
           backgroundColor: colors.creamDeep,
         }}
       >
-        <Button label="Start a new hand" icon="plus" height={56} fontSize={19} drop={4} onPress={startNew} />
+        <Button label={S.gallery.startNew} icon="plus" height={56} fontSize={19} drop={4} onPress={startNew} />
       </View>
     </Screen>
   );

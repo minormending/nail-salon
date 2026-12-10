@@ -1,6 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import { S } from '../i18n';
 import { henna } from '../theme';
 import { useStore, type Item } from '../state/store';
 
@@ -72,15 +73,15 @@ export async function scheduleReminder(item: Item): Promise<string | null> {
     if (!perm.granted) return null;
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('default', {
-        name: 'Henna reminders',
+        name: S.reminder.channel,
         importance: Notifications.AndroidImportance.DEFAULT,
       });
     }
     if (item.notificationId) await cancelReminder(item.notificationId);
     const id = await Notifications.scheduleNotificationAsync({
       content: {
-        title: 'Your henna is at its deepest',
-        body: `${item.name || 'Your henna'} has darkened all the way. Come and take a look!`,
+        title: S.reminder.title,
+        body: S.reminder.body(item.name || S.reminder.yourHenna),
       },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(at) },
     });

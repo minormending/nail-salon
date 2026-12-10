@@ -18,6 +18,7 @@ import {
   type OverlayLayer,
   type StudioStroke,
 } from '../lib/henna';
+import { S } from '../i18n';
 import type { Hand } from '../state/store';
 import type { ToneId } from '../theme';
 import { HandRaster } from './HennaHand';
@@ -329,14 +330,14 @@ export function HennaCanvas(props: Props) {
         <View
           {...responder.panHandlers}
           accessible
-          accessibilityLabel={`Drawing area: draw on the ${hand} hand`}
+          accessibilityLabel={S.studio.drawingArea(hand)}
           style={{ position: 'absolute', left: 0, top: 0, width, height }}
         />
       ) : (
         <Pressable
           onPress={props.onFocus}
           accessibilityRole="button"
-          accessibilityLabel={`Draw on the ${hand} hand`}
+          accessibilityLabel={S.studio.drawOn(hand)}
           style={{ position: 'absolute', left: 0, top: 0, width, height }}
         />
       )}

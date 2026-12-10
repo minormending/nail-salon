@@ -1,3 +1,5 @@
+import { LANG, S } from './i18n';
+
 // Mela look: cream ground, plum ink, marigold/magenta/turquoise/green accents.
 export const colors = {
   cream: '#FFF3DC',
@@ -23,14 +25,16 @@ export const henna = {
   brown: '#9C3418',
 } as const;
 
+// Hindi body text is set in Baloo 2 too: it is a Devanagari face, and Nunito has no Devanagari.
+const devanagari = LANG === 'hi';
 export const fonts = {
   heading: 'Baloo2_800ExtraBold',
   headingMedium: 'Baloo2_600SemiBold',
-  body: 'Nunito_400Regular',
-  bodySemi: 'Nunito_600SemiBold',
-  bodyBold: 'Nunito_700Bold',
-  bodyHeavy: 'Nunito_800ExtraBold',
-} as const;
+  body: devanagari ? 'Baloo2_500Medium' : 'Nunito_400Regular',
+  bodySemi: devanagari ? 'Baloo2_600SemiBold' : 'Nunito_600SemiBold',
+  bodyBold: devanagari ? 'Baloo2_600SemiBold' : 'Nunito_700Bold',
+  bodyHeavy: devanagari ? 'Baloo2_700Bold' : 'Nunito_800ExtraBold',
+};
 
 export const border = 2.5;
 
@@ -40,12 +44,12 @@ export type ToneId = 't0' | 't1' | 't2' | 't3' | 't4' | 't5' | 't6' | 't7';
 
 // skin tones: id, name, skin, line (from the canvas)
 export const TONES: { id: ToneId; label: string; skin: string; line: string }[] = [
-  { id: 't0', label: 'Colouring book', skin: '#FFFFFF', line: '#2B1A26' },
-  { id: 't1', label: 'Lightest', skin: '#F9E4D4', line: '#2B1A26' },
-  { id: 't2', label: 'Light', skin: '#EFC8A8', line: '#2B1A26' },
-  { id: 't3', label: 'Medium light', skin: '#D9A47C', line: '#2B1A26' },
-  { id: 't4', label: 'Medium', skin: '#B47A54', line: '#24121C' },
-  { id: 't5', label: 'Medium deep', skin: '#83533A', line: '#1A0C12' },
-  { id: 't6', label: 'Deepest', skin: '#553324', line: '#120709' },
-  { id: 't7', label: 'Green', skin: '#8CC181', line: '#2B1A26' },
+  { id: 't0', label: S.tones.t0, skin: '#FFFFFF', line: '#2B1A26' },
+  { id: 't1', label: S.tones.t1, skin: '#F9E4D4', line: '#2B1A26' },
+  { id: 't2', label: S.tones.t2, skin: '#EFC8A8', line: '#2B1A26' },
+  { id: 't3', label: S.tones.t3, skin: '#D9A47C', line: '#2B1A26' },
+  { id: 't4', label: S.tones.t4, skin: '#B47A54', line: '#24121C' },
+  { id: 't5', label: S.tones.t5, skin: '#83533A', line: '#1A0C12' },
+  { id: 't6', label: S.tones.t6, skin: '#553324', line: '#120709' },
+  { id: 't7', label: S.tones.t7, skin: '#8CC181', line: '#2B1A26' },
 ];

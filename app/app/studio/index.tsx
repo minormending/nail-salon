@@ -33,23 +33,24 @@ import {
 } from '../../src/lib/henna';
 import { useStore, type Hand, type Stamp } from '../../src/state/store';
 import { border, colors, fonts } from '../../src/theme';
+import { S } from '../../src/i18n';
 import { qaUi } from '../../src/dev/qa';
 
 type History = { stack: BothHands[]; idx: number };
 
 const TOOLS: { id: StudioTool | 'mirror'; name: string; icon: IconName }[] = [
-  { id: 'cone', name: 'Cone', icon: 'cone' },
-  { id: 'stamp', name: 'Stamp', icon: 'stamp' },
-  { id: 'mirror', name: 'Mirror', icon: 'mirror' },
-  { id: 'jaali', name: 'Jaali', icon: 'jaali' },
-  { id: 'wipe', name: 'Wipe', icon: 'wipe' },
+  { id: 'cone', name: S.studio.tools.cone, icon: 'cone' },
+  { id: 'stamp', name: S.studio.tools.stamp, icon: 'stamp' },
+  { id: 'mirror', name: S.studio.tools.mirror, icon: 'mirror' },
+  { id: 'jaali', name: S.studio.tools.jaali, icon: 'jaali' },
+  { id: 'wipe', name: S.studio.tools.wipe, icon: 'wipe' },
 ];
 
 const TOOL_LABEL: Record<StudioTool, (nib: 1 | 2 | 3) => string> = {
-  cone: (nib) => 'CONE · ' + NIB_NAMES[nib].toUpperCase(),
-  stamp: () => 'STAMP · TAP TO PLACE',
-  jaali: () => 'JAALI · DRAG TO FILL IN',
-  wipe: () => 'WIPE · RUB IT OUT',
+  cone: (nib) => S.studio.cone(NIB_NAMES[nib]),
+  stamp: () => S.studio.stampHint,
+  jaali: () => S.studio.jaaliHint,
+  wipe: () => S.studio.wipeHint,
 };
 
 const HISTORY_LIMIT = 80;
@@ -65,7 +66,7 @@ const HAND_GLYPH: Record<Hand, string> = {
   right:
     'M8 13 V6.5 a1.5 1.5 0 0 1 3 0 V12 M11 11.5 V4.5 a1.5 1.5 0 0 1 3 0 V11.5 M14 11.5 V5.5 a1.5 1.5 0 0 1 3 0 V13 M17 9.5 a1.5 1.5 0 0 1 3 0 V15 a6 6 0 0 1 -6 6 h-1.5 a6 6 0 0 1 -5 -2.7 L4.2 14.6 a1.5 1.5 0 0 1 2.4 -1.8 L8 14.5',
 };
-const HAND_NAME: Record<Hand, string> = { left: 'Left hand', right: 'Right hand' };
+const HAND_NAME = S.studio.hands as Record<Hand, string>;
 
 /** The Nib size slider: three steps, tap or drag. */
 function NibSlider({ value, onChange }: { value: 1 | 2 | 3; onChange: (v: 1 | 2 | 3) => void }) {
@@ -98,7 +99,7 @@ function NibSlider({ value, onChange }: { value: 1 | 2 | 3; onChange: (v: 1 | 2 
       }}
       accessible
       accessibilityRole="adjustable"
-      accessibilityLabel="Nib size"
+      accessibilityLabel={S.studio.nibSize}
       accessibilityValue={{ text: NIB_NAMES[value] }}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) => {
@@ -265,12 +266,12 @@ export default function Studio() {
 
   const dry = () => {
     if (empty) return;
-    const id = letItDry(design, 'Studio henna');
+    const id = letItDry(design, S.studio.defaultName);
     router.replace(`/stain/${id}` as never);
   };
   const savePicture = () => {
     if (empty) return;
-    router.push(`/share/${saveDraftForPicture(design, 'Studio henna')}` as never);
+    router.push(`/share/${saveDraftForPicture(design, S.studio.defaultName)}` as never);
   };
 
   // Keep the hand in front down to the cuff above the tool panel on short phones; tall phones grow it
@@ -319,25 +320,25 @@ export default function Studio() {
   return (
     <Screen>
       <TopBar
-        title="The Studio"
+        title={S.common.theStudio}
         backTo="/"
         right={
           <>
             <IconButton
               icon="undo"
-              accessibilityLabel="Undo"
+              accessibilityLabel={S.common.undo}
               onPress={undo}
               style={{ opacity: canUndo ? 1 : 0.4 }}
             />
             <IconButton
               icon="redo"
-              accessibilityLabel="Redo"
+              accessibilityLabel={S.common.redo}
               onPress={redo}
               style={{ opacity: canRedo ? 1 : 0.4 }}
             />
             <IconButton
               icon="camera"
-              accessibilityLabel="Save a picture"
+              accessibilityLabel={S.common.savePicture}
               bg={colors.marigold}
               onPress={savePicture}
               style={{ opacity: empty ? 0.5 : 1 }}
@@ -373,7 +374,7 @@ export default function Studio() {
           <Pressable
             onPress={() => setActiveLayer((l) => (l === 0 ? 1 : 0))}
             accessibilityRole="button"
-            accessibilityLabel={`Layer ${activeLayer + 1} of 2. Tap to switch layer`}
+            accessibilityLabel={S.studio.layerA11y(activeLayer + 1)}
             style={{
               height: 40,
               paddingHorizontal: 14,
@@ -388,7 +389,7 @@ export default function Studio() {
           >
             <Icon name="layers" size={16} color={colors.plum} />
             <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 12.5, color: colors.plum }}>
-              Layer {activeLayer + 1} of 2
+              {S.studio.layer(activeLayer + 1)}
             </Text>
           </Pressable>
           <View
@@ -410,7 +411,7 @@ export default function Studio() {
               numberOfLines={2}
               style={{ fontFamily: fonts.bodyHeavy, fontSize: 12.5, lineHeight: 15, textAlign: 'center', color: colors.plum }}
             >
-              {mirror ? `MIRROR → ${otherHand(focus).toUpperCase()} HAND` : TOOL_LABEL[tool](nib)}
+              {mirror ? S.studio.mirrorTo(otherHand(focus)) : TOOL_LABEL[tool](nib)}
             </Text>
           </View>
         </View>
@@ -419,7 +420,7 @@ export default function Studio() {
 
         <View
           accessibilityRole="radiogroup"
-          accessibilityLabel="Which hand"
+          accessibilityLabel={S.studio.whichHand}
           style={{
             position: 'absolute',
             top: 62,
@@ -442,7 +443,7 @@ export default function Studio() {
                 onPress={() => focusHand(h)}
                 accessibilityRole="radio"
                 accessibilityState={{ selected: on, checked: on }}
-                accessibilityLabel={`Draw on the ${h} hand`}
+                accessibilityLabel={S.studio.drawOn(h)}
                 style={{
                   height: 36,
                   paddingHorizontal: 14,
@@ -526,7 +527,7 @@ export default function Studio() {
           borderTopColor: colors.plum,
         }}
       >
-        <View accessibilityRole="toolbar" accessibilityLabel="Tools" style={{ flexDirection: 'row', gap: 7 }}>
+        <View accessibilityRole="toolbar" accessibilityLabel={S.studio.toolsLabel} style={{ flexDirection: 'row', gap: 7 }}>
           {TOOLS.map((t) => {
             const on = t.id === 'mirror' ? mirror : t.id === tool;
             return (
@@ -559,7 +560,7 @@ export default function Studio() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <Icon name="nib" size={20} color={colors.plum} />
             <Text style={{ fontFamily: fonts.heading, fontSize: 17, color: colors.plum, includeFontPadding: false }}>
-              Nib
+              {S.studio.nib}
             </Text>
           </View>
           <NibSlider value={nib} onChange={setNib} />
@@ -570,7 +571,7 @@ export default function Studio() {
 
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <Button
-            label="Motifs"
+            label={S.studio.motifs}
             icon="sparkle"
             bg={colors.cream}
             height={54}
@@ -580,7 +581,7 @@ export default function Studio() {
             onPress={() => router.push('/studio/motifs' as never)}
           />
           <View style={{ flex: 1.3, opacity: empty ? 0.55 : 1 }}>
-            <Button label="Let it dry" icon="hourglass" height={54} fontSize={18} drop={4} onPress={dry} />
+            <Button label={S.common.letItDry} icon="hourglass" height={54} fontSize={18} drop={4} onPress={dry} />
           </View>
         </View>
       </View>

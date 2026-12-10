@@ -6,6 +6,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { Icon } from '../src/components/Icon';
 import { Screen } from '../src/components/Screen';
+import { S } from '../src/i18n';
 import { makeQuestion, markGatePassed, type GateQuestion } from '../src/lib/gate';
 import { shareItem } from '../src/lib/pictures';
 import { colors, fonts } from '../src/theme';
@@ -59,7 +60,7 @@ export default function Gate() {
   };
 
   const right = picked === q.answer;
-  const msg = picked === null ? '' : right ? 'Thank you, grown-up.' : 'Not quite — a grown-up can try again.';
+  const msg = picked === null ? '' : right ? S.gate.right : S.gate.wrong;
 
   return (
     <Screen style={{ backgroundColor: colors.plum }}>
@@ -68,7 +69,7 @@ export default function Gate() {
         <Pressable
           onPress={close}
           accessibilityRole="button"
-          accessibilityLabel="Close"
+          accessibilityLabel={S.common.close}
           style={({ pressed }) => ({
             width: 46,
             height: 46,
@@ -108,10 +109,10 @@ export default function Gate() {
           accessibilityRole="header"
           style={{ marginTop: 18, fontFamily: fonts.heading, fontSize: 36, lineHeight: 40, color: colors.cream, includeFontPadding: false }}
         >
-          Ask a grown-up
+          {S.gate.title}
         </Text>
         <Text style={{ marginTop: 10, fontFamily: fonts.bodySemi, fontSize: 15, lineHeight: 22.5, color: colors.cream }}>
-          Everything to make and play with stays open. This question only guards things that cost money or leave this device.
+          {S.gate.body}
         </Text>
 
         <Text
@@ -169,7 +170,7 @@ export default function Gate() {
             <Pressable
               onPress={() => router.replace('/parents')}
               accessibilityRole="button"
-              accessibilityLabel="Grown-up settings"
+              accessibilityLabel={S.gate.settings}
               style={({ pressed }) => ({
                 height: 52,
                 flexDirection: 'row',
@@ -188,7 +189,7 @@ export default function Gate() {
                 <Circle cx={12} cy={12} r={6.5} />
               </Svg>
               <Text style={{ fontFamily: fonts.heading, fontSize: 17, color: colors.cream, includeFontPadding: false, paddingTop: 2 }}>
-                Grown-up settings
+                {S.gate.settings}
               </Text>
             </Pressable>
           </View>

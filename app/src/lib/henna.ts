@@ -12,6 +12,7 @@ import {
   type Stamp,
   type Stroke,
 } from '../state/store';
+import { S } from '../i18n';
 import { henna as HENNA, type ToneId } from '../theme';
 import { anyInked, boundsOf, fragmentOf, fullSections, regionOf, SECTION_HIT, SECTION_IDS } from './hennaSections';
 import { scheduleReminder } from './stain';
@@ -114,7 +115,7 @@ export function armFor(raise: number, bleed: number, handW: number, margin = 16)
 
 /** Nib sizes in viewBox units (Fine / Medium / Bold). */
 export const NIB_WIDTH: Record<1 | 2 | 3, number> = { 1: 6, 2: 10, 3: 16 };
-export const NIB_NAMES = ['', 'Fine', 'Medium', 'Bold'];
+export const NIB_NAMES = S.studio.nibs;
 /** Width of the Jaali band in viewBox units. */
 export const JAALI_WIDTH = 40;
 /** The stroke "pressure" never thins below this share of the nib. */
@@ -139,7 +140,8 @@ export const isFlipped = (s: Stamp): boolean => !!s.flip || s.scale < 0;
 /* ------------------------------------------------------------------ motifs */
 
 export type Motif = { id: string; name: string; family: string; viewBox: string; svg: string };
-export const MOTIFS = motifsArt as Motif[];
+/** The motif library, named in the UI language. */
+export const MOTIFS = (motifsArt as Motif[]).map((m) => ({ ...m, name: S.motifs.names[m.id] ?? m.name }));
 export const motifById = (id: string): Motif => MOTIFS.find((m) => m.id === id) ?? MOTIFS[0];
 const MOTIF_TOKEN = /#9C3418/gi;
 

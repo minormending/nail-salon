@@ -15,5 +15,22 @@
       "out/phone/7.png",
       "out/phone/8.png"
     ]
+  },
+  "translations": {
+    "es-419": {
+      "listing": "listing.es-419.json"
+    },
+    "es-US": {
+      "listing": "listing.es-419.json"
+    },
+    "es-ES": {
+      "listing": "listing.es-ES.json"
+    },
+    "pt-BR": {
+      "listing": "listing.pt-BR.json"
+    },
+    "hi-IN": {
+      "listing": "listing.hi-IN.json"
+    }
   }
 }

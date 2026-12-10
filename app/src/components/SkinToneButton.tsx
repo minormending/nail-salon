@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { S } from '../i18n';
 import { useStore } from '../state/store';
 import { border, colors, TONES } from '../theme';
 import { Icon } from './Icon';
@@ -87,7 +88,7 @@ export function SkinToneButton({ style }: { style?: StyleProp<ViewStyle> }) {
           <Pressable
             onPress={() => setOpen((o) => !o)}
             accessibilityRole="button"
-            accessibilityLabel="Skin colour"
+            accessibilityLabel={S.common.skinColour}
             accessibilityState={{ expanded: open }}
             style={({ pressed }) => ({
               width: 50,
@@ -107,7 +108,7 @@ export function SkinToneButton({ style }: { style?: StyleProp<ViewStyle> }) {
         {open && (
           <View
             accessibilityRole="radiogroup"
-            accessibilityLabel="Skin colour"
+            accessibilityLabel={S.common.skinColour}
             style={{
               flexDirection: inColumn ? 'column-reverse' : 'row',
               flexWrap: inColumn ? 'nowrap' : 'wrap',

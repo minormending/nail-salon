@@ -40,7 +40,7 @@ import {
   NAIL_ORDER,
   RIGHT_THUMB,
   SALON_SHAPES,
-  capitalise,
+  shapeName,
   lookOf,
   nailChipLabel,
   nailFromParam,
@@ -49,6 +49,7 @@ import {
   withLook,
   type NailRef,
 } from '../../src/lib/nailNames';
+import { S, upper } from '../../src/i18n';
 import { DIGITS, emptyNailDesign, handNails, lookShape, useStore, type Digit, type NailDesign, type NailLook } from '../../src/state/store';
 import { border, colors, fonts } from '../../src/theme';
 import { qaUi } from '../../src/dev/qa';
@@ -180,12 +181,12 @@ export default function SalonNails() {
     if (pick) {
       const st = newSticker(pick, zoom.digit, nailShape, spot.x, spot.y);
       update({ stickers: [...look.stickers, st].slice(-MAX_STICKERS) });
-      AccessibilityInfo.announceForAccessibility('Sticker on');
+      AccessibilityInfo.announceForAccessibility(S.nails.stickerOn);
     } else {
       const i = stickerAt(look, zoom.digit, nailShape, spot.x, spot.y);
       if (i < 0) return;
       update({ stickers: look.stickers.filter((_, j) => j !== i) });
-      AccessibilityInfo.announceForAccessibility('Sticker off');
+      AccessibilityInfo.announceForAccessibility(S.nails.stickerOff);
     }
   };
 
@@ -219,7 +220,7 @@ export default function SalonNails() {
   return (
     <Screen>
       <TopBar
-        title="The Salon"
+        title={S.common.theSalon}
         backTo="/"
         right={
           <>
@@ -245,7 +246,7 @@ export default function SalonNails() {
             <IconButton
               icon="camera"
               bg={colors.turquoise}
-              accessibilityLabel="Save to My hands"
+              accessibilityLabel={S.common.saveToMyHands}
               onPress={save}
             />
           </>
@@ -308,7 +309,7 @@ export default function SalonNails() {
                 onPress={() => setZoom(null)}
                 drop={3}
                 radius={999}
-                accessibilityLabel="Show the whole hand"
+                accessibilityLabel={S.nails.showWholeHand}
                 style={{ position: 'absolute', top: 12, left: 12, zIndex: 3 }}
                 face={{
                   height: 44,
@@ -321,20 +322,20 @@ export default function SalonNails() {
                 }}
               >
                 <Icon name="zoomOut" size={20} color={colors.plum} />
-                <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 13, color: colors.plum }}>Whole hand</Text>
+                <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 13, color: colors.plum }}>{S.nails.wholeHand}</Text>
               </HardDrop>
               <Chip style={{ right: 12 }} bg={colors.marigold}>
                 {nailChipLabel(zoom)}
               </Chip>
-              <ArrowButton icon="back" label="Previous nail" side="left" onPress={() => go(-1)} />
-              <ArrowButton icon="forward" label="Next nail" side="right" onPress={() => go(1)} />
+              <ArrowButton icon="back" label={S.nails.prevNail} side="left" onPress={() => go(-1)} />
+              <ArrowButton icon="forward" label={S.nails.nextNail} side="right" onPress={() => go(1)} />
             </>
           ) : (
             <>
               <Chip style={{ left: 12 }} icon="zoomIn" wiggle={wiggle}>
-                TAP A NAIL TO LOOK CLOSER
+                {S.nails.tapHint}
               </Chip>
-              <Chip style={{ right: 12 }}>{capitalise(draft.shape).toUpperCase()}</Chip>
+              <Chip style={{ right: 12 }}>{upper(shapeName(draft.shape))}</Chip>
             </>
           )}
           <SkinToneButton />
@@ -356,10 +357,10 @@ export default function SalonNails() {
             <ModeSwitch mode={mode} onChange={setMode} fill={look.color} shape={nailShape} />
             <View style={{ height: TOP_ROW_H, marginTop: 6 }}>
               {mode === 'shape' && (
-                <ShapeRow current={nailShape} fill={look.color} onPick={setShape} label="Shape for this nail" />
+                <ShapeRow current={nailShape} fill={look.color} onPick={setShape} label={S.nails.shapeForNail} />
               )}
               {mode === 'pattern' && (
-                <View accessibilityLabel="Pattern for this nail" style={{ flexDirection: 'row', gap: 8 }}>
+                <View accessibilityLabel={S.nails.patternForNail} style={{ flexDirection: 'row', gap: 8 }}>
                   {PATTERNS.map((p) => {
                     const on = p.id === look.pattern;
                     return (
@@ -391,7 +392,7 @@ export default function SalonNails() {
                 </View>
               )}
               {mode === 'stickers' && (
-                <FadeScroller label="Stickers: pick one, then tap the nail" step={60} gap={8} padRight={30} top={1}>
+                <FadeScroller label={S.nails.stickersHint} step={60} gap={8} padRight={30} top={1}>
                   {STICKERS.map((st) => {
                     const on = st.kind === pick;
                     return (
@@ -422,13 +423,13 @@ export default function SalonNails() {
           </>
         ) : (
           <View style={{ height: TOP_ROW_H }}>
-            <ShapeRow current={draft.shape} fill={current ?? handNails(draft, 'right').thumb.color} onPick={setShape} label="Nail shape" />
+            <ShapeRow current={draft.shape} fill={current ?? handNails(draft, 'right').thumb.color} onPick={setShape} label={S.nails.nailShape} />
           </View>
         )}
 
         <View style={{ marginTop: zoom ? 8 : 12, marginBottom: 14, height: 66 }}>
           <FadeScroller
-            label={zoom ? 'Polish for this nail' : 'Polish for the nails not styled yet'}
+            label={zoom ? S.nails.polishForNail : S.nails.polishUnstyled}
             step={52}
             gap={6}
             padRight={30}
@@ -466,7 +467,7 @@ export default function SalonNails() {
         ) : (
           <View style={{ height: BOTTOM_ROW_H }}>
             <Button
-              label="Add stickers"
+              label={S.nails.addStickers}
               icon="star"
               iconFill={colors.cream}
               trailingIcon="forward"
@@ -598,7 +599,7 @@ function ShapeRow({
             key={name}
             onPress={() => onPick(name)}
             accessibilityRole="button"
-            accessibilityLabel={capitalise(name)}
+            accessibilityLabel={shapeName(name)}
             accessibilityState={{ selected: on }}
             style={{
               height: 52,
@@ -614,7 +615,7 @@ function ShapeRow({
             }}
           >
             <ShapeIcon shape={name} fill={fill} />
-            <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 14, color: colors.plum }}>{capitalise(name)}</Text>
+            <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 14, color: colors.plum }}>{shapeName(name)}</Text>
           </Pressable>
         );
       })}
@@ -635,12 +636,12 @@ function ModeSwitch({
   shape: string;
 }) {
   const items = [
-    { id: 'shape' as const, label: 'Shape', a11y: 'Choose shape', icon: <ShapeIcon shape={shape} fill={fill} size={0.72} /> },
-    { id: 'pattern' as const, label: 'Pattern', a11y: 'Choose pattern', icon: <PatternIcon pattern="stripes" color={fill} size={0.8} /> },
-    { id: 'stickers' as const, label: 'Stickers', a11y: 'Choose stickers', icon: <Icon name="star" size={20} color={colors.plum} /> },
+    { id: 'shape' as const, label: S.nails.shape, a11y: S.nails.chooseShape, icon: <ShapeIcon shape={shape} fill={fill} size={0.72} /> },
+    { id: 'pattern' as const, label: S.nails.pattern, a11y: S.nails.choosePattern, icon: <PatternIcon pattern="stripes" color={fill} size={0.8} /> },
+    { id: 'stickers' as const, label: S.nails.stickers, a11y: S.nails.chooseStickers, icon: <Icon name="star" size={20} color={colors.plum} /> },
   ];
   return (
-    <View accessibilityLabel="Shape, pattern or stickers" style={{ flexDirection: 'row', gap: 8, height: 42 }}>
+    <View accessibilityLabel={S.nails.modeLabel} style={{ flexDirection: 'row', gap: 8, height: 42 }}>
       {items.map((it) => {
         const on = it.id === mode;
         return (

@@ -55,6 +55,18 @@
         {
           "color": "#C2185B"
         }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportsRTL": false,
+          "supportedLocales": [
+            "en",
+            "es",
+            "pt",
+            "hi"
+          ]
+        }
       ]
     ],
     "extra": {

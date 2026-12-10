@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Text, View } from 'react-native';
 
+import { S } from '../i18n';
 import { colors, fonts } from '../theme';
 import { IconButton } from './IconButton';
 
@@ -35,7 +36,7 @@ export function TopBar({ title, backTo, hideBack, right }: Props) {
         zIndex: 20,
       }}
     >
-      {!hideBack && <IconButton icon="back" accessibilityLabel="Back" onPress={goBack} />}
+      {!hideBack && <IconButton icon="back" accessibilityLabel={S.common.back} onPress={goBack} />}
       <Text
         accessibilityRole="header"
         style={{

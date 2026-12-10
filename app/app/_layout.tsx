@@ -1,4 +1,6 @@
+import { Baloo2_500Medium } from '@expo-google-fonts/baloo-2/500Medium';
 import { Baloo2_600SemiBold } from '@expo-google-fonts/baloo-2/600SemiBold';
+import { Baloo2_700Bold } from '@expo-google-fonts/baloo-2/700Bold';
 import { Baloo2_800ExtraBold } from '@expo-google-fonts/baloo-2/800ExtraBold';
 import { Nunito_400Regular } from '@expo-google-fonts/nunito/400Regular';
 import { Nunito_600SemiBold } from '@expo-google-fonts/nunito/600SemiBold';
@@ -13,6 +15,7 @@ import React, { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { LANG } from '../src/i18n';
 import { whenHydrated } from '../src/state/store';
 import { colors } from '../src/theme';
 import { QaBridge } from '../src/dev/QaBridge';
@@ -38,6 +41,8 @@ export default function RootLayout() {
     Nunito_600SemiBold,
     Nunito_700Bold,
     Nunito_800ExtraBold,
+    // Hindi body text (see theme.ts)
+    ...(LANG === 'hi' ? { Baloo2_500Medium, Baloo2_700Bold } : {}),
   });
   const [hydrated, setHydrated] = useState(false);
 

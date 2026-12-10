@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 
+import { S } from '../i18n';
 import { colors, fonts } from '../theme';
 import { RoomTabs, type Room } from './RoomTabs';
 import { Screen } from './Screen';
@@ -22,7 +23,7 @@ export function PlaceholderScreen({ title, note, room, backTo, hideBack }: Props
       {room ? <RoomTabs current={room} /> : null}
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28 }}>
         <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.muted, textAlign: 'center' }}>
-          {note ?? 'Coming soon'}
+          {note ?? S.common.comingSoon}
         </Text>
       </View>
     </Screen>

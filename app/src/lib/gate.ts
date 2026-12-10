@@ -1,6 +1,6 @@
 // The "ask a grown-up" question: a random multiplication, both factors 6-9.
 
-const WORDS = ['', '', '', '', '', '', 'six', 'seven', 'eight', 'nine'];
+import { S } from '../i18n';
 
 export type GateQuestion = { text: string; answer: number; choices: number[] };
 
@@ -36,7 +36,7 @@ export function makeQuestion(previous?: number): GateQuestion {
   pool.delete(answer);
   const wrong = shuffle([...pool].filter((n) => n >= 30 && n <= 90)).slice(0, 3);
   return {
-    text: `What is ${WORDS[a]} times ${WORDS[b]}?`,
+    text: S.gate.question(a, b),
     answer,
     choices: shuffle([answer, ...wrong]),
   };

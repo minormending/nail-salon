@@ -10,14 +10,15 @@ import { IconButton } from '../../src/components/IconButton';
 import { MOTIFS, getPickedMotif, motifById, motifThumbXml, setPickedMotif } from '../../src/lib/henna';
 import { useStore } from '../../src/state/store';
 import { border, colors, fonts, henna } from '../../src/theme';
+import { S } from '../../src/i18n';
 
 const FAMILIES: { id: string; name: string; thumb: string }[] = [
-  { id: 'all', name: 'All', thumb: 'all' },
-  { id: 'mandalas', name: 'Mandalas', thumb: 'mandala' },
-  { id: 'paisleys', name: 'Paisleys', thumb: 'paisley' },
-  { id: 'vines', name: 'Vines', thumb: 'vine' },
-  { id: 'borders', name: 'Borders', thumb: 'cuff-band' },
-  { id: 'jaali', name: 'Jaali', thumb: 'jaali' },
+  { id: 'all', name: S.motifs.families.all, thumb: 'all' },
+  { id: 'mandalas', name: S.motifs.families.mandalas, thumb: 'mandala' },
+  { id: 'paisleys', name: S.motifs.families.paisleys, thumb: 'paisley' },
+  { id: 'vines', name: S.motifs.families.vines, thumb: 'vine' },
+  { id: 'borders', name: S.motifs.families.borders, thumb: 'cuff-band' },
+  { id: 'jaali', name: S.motifs.families.jaali, thumb: 'jaali' },
 ];
 
 // the "All" chip: four rounded squares (plum, it is not a motif)
@@ -66,7 +67,7 @@ export default function Motifs() {
       <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(64,22,60,0.42)' }} />
 
       <View
-        accessibilityLabel="Motifs"
+        accessibilityLabel={S.motifs.title}
         style={{
           position: 'absolute',
           left: 0,
@@ -92,19 +93,19 @@ export default function Motifs() {
               accessibilityRole="header"
               style={{ fontFamily: fonts.heading, fontSize: 27, lineHeight: 30, color: colors.plum, includeFontPadding: false }}
             >
-              Motifs
+              {S.motifs.title}
             </Text>
             <Text style={{ marginTop: 2, fontFamily: fonts.bodyBold, fontSize: 12.5, color: colors.muted }}>
-              Pick one, then tap the hand to stamp it
+              {S.motifs.hint}
             </Text>
           </View>
-          <IconButton icon="close" iconSize={18} accessibilityLabel="Close motifs" onPress={close} />
+          <IconButton icon="close" iconSize={18} accessibilityLabel={S.motifs.close} onPress={close} />
         </View>
 
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          accessibilityLabel="Motif family"
+          accessibilityLabel={S.motifs.familyLabel}
           style={{ flexGrow: 0, marginHorizontal: -16, marginVertical: 12 }}
           contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingBottom: 2 }}
         >
@@ -167,7 +168,7 @@ export default function Motifs() {
         </ScrollView>
 
         <Button
-          label={`Stamp the ${motifById(picked).name.toLowerCase()}`}
+          label={S.motifs.stamp(motifById(picked).name)}
           icon="stamp"
           height={56}
           fontSize={19}
