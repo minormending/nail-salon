@@ -18,6 +18,13 @@ full description 4000), and which screenshots to use. Screenshot numbers are the
 Facts kept in every draft: no ads, no subscription, no account, no tracking, no internet needed, made for children,
 and the black-henna (PPD) note. Keep them if you edit.
 
+## Status (2026-12-10)
+
+All three are created in Play Console (duplicated from the default listing, so each carries the es-419, es-US,
+es-ES, pt-BR and hi-IN translations; 50% rollout; AI label: "Don't label assets") and saved to Publishing overview:
+21 changes, **not yet submitted**. Submitting would restart the review of 1.0.0 (3) and the localized main listing
+that began 2026-12-10, so submit them from Publishing overview once that review clears.
+
 ## How to set one up in Play Console
 
 1. Play Console → Paisley → **Grow users → Store presence → Custom store listings → Create custom store listing**.
