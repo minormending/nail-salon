@@ -17,7 +17,7 @@
     },
     "android": {
       "package": "com.minormending.paisley",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#025F70",
         "foregroundImage": "./assets/android-icon-foreground.png",
