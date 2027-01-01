@@ -1,7 +1,7 @@
 {
  "name": "Paisley",
  "bundleId": "com.minormending.paisley",
- "app": "",
+ "app": "6854987383",
  "version": "1.0.0",
  "buildNumber": "1",
  "build": {
@@ -110,7 +110,8 @@
  "products": [],
  "review": {
   "notes": "review-notes.txt",
-  "video": "out/app-review.mp4"
+  "video": "out/app-review.mp4",
+  "contactFrom": "6853749405"
  },
  "screens": {
   "env": {
