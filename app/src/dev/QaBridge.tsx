@@ -1,4 +1,6 @@
-import { useEffect } from 'react';
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Linking, Platform, View } from 'react-native';
 
 import { markGatePassed } from '../lib/gate';
 import { useStore, type ToneId } from '../state/store';
@@ -24,6 +26,51 @@ declare global {
  * it sets the store and the screen's starting UI state, then opens the route.
  */
 export function QaBridge() {
+  return Platform.OS === 'web' ? <WebBridge /> : <LinkBridge />;
+}
+
+const toneOf = (t: string | null): ToneId => (TONES.includes(t as ToneId) ? (t as ToneId) : 't0');
+
+/**
+ * On a phone (the App Store picture build): paisley://qa?fixture=henna-mixed@t5 shows that fixture in that skin tone, then puts the label
+ * "ready:henna-mixed@t5" on the screen for the tool that takes the pictures. app/+native-intent.ts keeps the router off these links.
+ */
+function LinkBridge() {
+  const [ready, setReady] = useState('');
+  useEffect(() => {
+    let timers: ReturnType<typeof setTimeout>[] = [];
+    const show = (url?: string | null) => {
+      const q = url?.includes('://qa?') ? new URLSearchParams(url.split('?')[1]) : null;
+      const name = q?.get('fixture') ?? '';
+      const [fixture, tone] = name.split('@');
+      const f = makeFixtures().find((x) => x.name === fixture);
+      if (!f) return;
+      timers.forEach(clearTimeout);
+      setReady('');
+      setQaUi(f.ui);
+      if (f.gate) markGatePassed();
+      useStore.setState(f.state(toneOf(tone ?? 't3'), Date.now()));
+      const pathname = '/' + f.route.replace(/(^|\/)index$/, '');
+      // through another screen first, so the same screen starts fresh
+      router.replace(pathname === '/unlock' ? '/gate' : '/unlock');
+      timers = [
+        setTimeout(() => router.replace({ pathname, params: f.params } as never), 60),
+        setTimeout(() => setReady(name), 1100),
+      ];
+    };
+    Linking.getInitialURL().then(show);
+    const sub = Linking.addEventListener('url', (e) => show(e.url));
+    return () => {
+      sub.remove();
+      timers.forEach(clearTimeout);
+    };
+  }, []);
+  return ready ? (
+    <View accessible accessibilityLabel={`ready:${ready}`} pointerEvents="none" style={{ position: 'absolute', bottom: 0, left: 0, width: 2, height: 2, zIndex: 1 }} />
+  ) : null;
+}
+
+function WebBridge() {
   useEffect(() => {
     const fixtures = makeFixtures();
     const byName = new Map(fixtures.map((f) => [f.name, f]));

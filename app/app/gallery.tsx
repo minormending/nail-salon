@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { Alert, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '../src/components/Button';
@@ -9,6 +9,7 @@ import { Icon, type IconName } from '../src/components/Icon';
 import { IconButton } from '../src/components/IconButton';
 import { NailHand } from '../src/components/NailHand';
 import { Screen } from '../src/components/Screen';
+import { Text } from '../src/components/Text';
 import { S, shortDate, weekdayName } from '../src/i18n';
 import { PAIR_SPAN, VB_H, VB_W } from '../src/lib/henna';
 import { deletePicture } from '../src/lib/pictures';

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
@@ -11,6 +11,7 @@ import { HennaHand } from '../src/components/HennaHand';
 import { IconButton } from '../src/components/IconButton';
 import { NailHand } from '../src/components/NailHand';
 import { Screen } from '../src/components/Screen';
+import { Text } from '../src/components/Text';
 import { S } from '../src/i18n';
 import { emptyNailDesign, useStore, type HennaDesign } from '../src/state/store';
 import { border, colors, fonts } from '../src/theme';

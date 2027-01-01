@@ -1,0 +1,20 @@
+1. SCREEN RECORDING
+See the attached video, app-review.mp4. It was recorded in the iOS Simulator because we do not have a current iPhone. It starts with opening the app, then shows painting nails, stickers, inking henna, drawing in the Studio, saving a picture, and the question a grown-up has to answer before a picture can be sent or the grown-up settings open.
+
+2. PURPOSE AND AUDIENCE
+Paisley is a drawing and dress-up app for children, in the Kids category (ages 6-8). They paint nails on two hands, add stickers, and draw henna (mehndi) designs that darken over about two days, like real henna. There are no scores, no timers, no ads, no purchases, no other players and no chat.
+
+3. SETUP AND ACCESS
+No account and no sign-in. Everything is open from the first launch. The home screen has two rooms, the Salon and the Studio, and My hands, where saved designs are kept.
+Parental gate: a multiplication question comes before the share sheet and before the grown-up settings (the lock button on the home screen). The only link out of the app, the privacy policy, is inside the grown-up settings.
+Home says the Studio is "free while it's new". Nothing is for sale in this version.
+Henna reminder: one local notification, when a design reaches its darkest color. iOS asks for permission the first time a henna design is left to dry, and the app works the same without it. It can be turned off in the grown-up settings.
+
+4. EXTERNAL SERVICES
+None. The app makes no network connections and collects no data. It has no sign-in, analytics, advertising, push or AI services.
+
+5. REGIONS
+The app works the same in all regions; only the language differs (English, Spanish, Portuguese, Hindi). It is not offered in mainland China.
+
+6. REGULATED OR THIRD-PARTY MATERIAL
+None. Not a regulated industry. The drawings and designs were made for this app. Henna is only ever shown in its natural colors; the grown-up settings explain why there is no "black henna".

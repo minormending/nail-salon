@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, PanResponder, Platform, Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
+import { Animated, Easing, PanResponder, Platform, Pressable, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -10,6 +10,7 @@ import { Icon, type IconName } from '../../src/components/Icon';
 import { IconButton } from '../../src/components/IconButton';
 import { Screen } from '../../src/components/Screen';
 import { SkinToneButton } from '../../src/components/SkinToneButton';
+import { FIT, Text } from '../../src/components/Text';
 import { TopBar } from '../../src/components/TopBar';
 import {
   NIB_NAMES,
@@ -550,7 +551,7 @@ export default function Studio() {
                 }}
               >
                 <Icon name={t.icon} size={22} color={colors.plum} />
-                <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 11.5, color: colors.plum }}>{t.name}</Text>
+                <Text {...FIT} style={{ fontFamily: fonts.bodyHeavy, fontSize: 11.5, color: colors.plum }}>{t.name}</Text>
               </Pressable>
             );
           })}

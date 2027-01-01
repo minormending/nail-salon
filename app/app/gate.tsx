@@ -1,11 +1,12 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { Icon } from '../src/components/Icon';
 import { Screen } from '../src/components/Screen';
+import { GROWS, Text } from '../src/components/Text';
 import { S } from '../src/i18n';
 import { makeQuestion, markGatePassed, type GateQuestion } from '../src/lib/gate';
 import { shareItem } from '../src/lib/pictures';
@@ -65,6 +66,8 @@ export default function Gate() {
   return (
     <Screen style={{ backgroundColor: colors.plum }}>
       <StatusBar style="light" />
+      {/* iOS takes the clock's colour from the screen, not from StatusBar */}
+      {Platform.OS === 'ios' ? <Stack.Screen options={{ statusBarStyle: 'light' }} /> : null}
       <View style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', paddingHorizontal: 14 }}>
         <Pressable
           onPress={close}
@@ -111,7 +114,7 @@ export default function Gate() {
         >
           {S.gate.title}
         </Text>
-        <Text style={{ marginTop: 10, fontFamily: fonts.bodySemi, fontSize: 15, lineHeight: 22.5, color: colors.cream }}>
+        <Text maxFontSizeMultiplier={GROWS} style={{ marginTop: 10, fontFamily: fonts.bodySemi, fontSize: 15, lineHeight: 22.5, color: colors.cream }}>
           {S.gate.body}
         </Text>
 

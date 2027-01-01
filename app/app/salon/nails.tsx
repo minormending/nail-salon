@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Pressable, type GestureResponderEvent, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Pressable, type GestureResponderEvent, ScrollView, View, useWindowDimensions } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
   useAnimatedScrollHandler,
@@ -34,6 +34,7 @@ import { StartAgainButton, useUndoChip } from '../../src/components/StartAgainBu
 import { RoomTabs } from '../../src/components/RoomTabs';
 import { Screen } from '../../src/components/Screen';
 import { SkinToneButton } from '../../src/components/SkinToneButton';
+import { FIT, Text } from '../../src/components/Text';
 import { TopBar } from '../../src/components/TopBar';
 import {
   BOTTLES,
@@ -385,7 +386,7 @@ export default function SalonNails() {
                         }}
                       >
                         <PatternIcon pattern={p.id} color={look.color} />
-                        <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 12.5, color: colors.plum }}>{p.name}</Text>
+                        <Text {...FIT} style={{ fontFamily: fonts.bodyHeavy, fontSize: 12.5, color: colors.plum }}>{p.name}</Text>
                       </Pressable>
                     );
                   })}
@@ -664,7 +665,7 @@ function ModeSwitch({
             }}
           >
             {it.icon}
-            <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 13, color: colors.plum }}>{it.label}</Text>
+            <Text {...FIT} style={{ fontFamily: fonts.bodyHeavy, fontSize: 13, color: colors.plum }}>{it.label}</Text>
           </Pressable>
         );
       })}

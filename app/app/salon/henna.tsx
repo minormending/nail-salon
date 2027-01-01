@@ -5,7 +5,6 @@ import {
   Easing,
   Platform,
   ScrollView,
-  Text,
   View,
   useWindowDimensions,
   type GestureResponderEvent,
@@ -22,6 +21,7 @@ import { StartAgainButton, useReduceMotion, useUndoChip } from '../../src/compon
 import { RoomTabs } from '../../src/components/RoomTabs';
 import { Screen } from '../../src/components/Screen';
 import { SkinToneButton } from '../../src/components/SkinToneButton';
+import { Text } from '../../src/components/Text';
 import { TopBar } from '../../src/components/TopBar';
 import {
   VB_H,

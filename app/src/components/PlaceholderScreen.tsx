@@ -1,10 +1,11 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { S } from '../i18n';
 import { colors, fonts } from '../theme';
 import { RoomTabs, type Room } from './RoomTabs';
 import { Screen } from './Screen';
+import { Text } from './Text';
 import { TopBar } from './TopBar';
 
 type Props = {
