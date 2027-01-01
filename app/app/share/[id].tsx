@@ -1,11 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useRef, useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
 
 import { Button } from '../../src/components/Button';
 import { HennaHand } from '../../src/components/HennaHand';
 import { NailHand } from '../../src/components/NailHand';
 import { Screen } from '../../src/components/Screen';
+import { FIT, Text } from '../../src/components/Text';
 import { TopBar } from '../../src/components/TopBar';
 import { VB_H, VB_W } from '../../src/lib/henna';
 import { S } from '../../src/i18n';
@@ -193,6 +194,7 @@ export default function Share() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: 6,
+                  paddingHorizontal: 4,
                   borderRadius: 14,
                   borderWidth: on ? 3.5 : border,
                   borderColor: colors.plum,
@@ -202,7 +204,7 @@ export default function Share() {
                 <View
                   style={{ width: 16, height: 16, borderRadius: 5, backgroundColor: f.bg, borderWidth: 2, borderColor: colors.plum }}
                 />
-                <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 12.5, color: colors.plum }}>{f.name}</Text>
+                <Text {...FIT} style={{ fontFamily: fonts.bodyHeavy, fontSize: 12.5, color: colors.plum }}>{f.name}</Text>
               </Pressable>
             );
           })}

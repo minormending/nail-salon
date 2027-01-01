@@ -1,6 +1,6 @@
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
-import { Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
+import { Pressable, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '../../src/components/Button';
@@ -8,6 +8,7 @@ import { HennaHand } from '../../src/components/HennaHand';
 import { Icon } from '../../src/components/Icon';
 import { IconButton } from '../../src/components/IconButton';
 import { Screen } from '../../src/components/Screen';
+import { Text } from '../../src/components/Text';
 import { armFor, fitPair, pairRaise } from '../../src/lib/henna';
 import { STAGE_COLOR, stageAt, type StainStage } from '../../src/lib/stain';
 import { useStore, type HennaDesign } from '../../src/state/store';

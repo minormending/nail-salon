@@ -1,12 +1,13 @@
 import { useRouter } from 'expo-router';
 import React, { memo, useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
 
 import { Button } from '../../src/components/Button';
 import { HennaHand } from '../../src/components/HennaHand';
 import { IconButton } from '../../src/components/IconButton';
+import { Text } from '../../src/components/Text';
 import { MOTIFS, getPickedMotif, motifById, motifThumbXml, setPickedMotif } from '../../src/lib/henna';
 import { useStore } from '../../src/state/store';
 import { border, colors, fonts, henna } from '../../src/theme';

@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { S } from '../i18n';
 import { border, colors, fonts } from '../theme';
 import { Icon, type IconName } from './Icon';
+import { FIT, Text } from './Text';
 
 export type Room = 'nails' | 'stickers' | 'henna';
 
@@ -61,7 +62,7 @@ export function RoomTabs({ current, onSelect }: { current: Room; onSelect?: (roo
             }}
           >
             <Icon name={t.icon} size={22} color={fg} />
-            <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 14, color: fg }}>{t.label}</Text>
+            <Text {...FIT} style={{ fontFamily: fonts.bodyHeavy, fontSize: 14, color: fg }}>{t.label}</Text>
           </Pressable>
         );
       })}

@@ -1,0 +1,200 @@
+{
+ "name": "Paisley",
+ "bundleId": "com.minormending.paisley",
+ "app": "",
+ "version": "1.0.0",
+ "buildNumber": "1",
+ "build": {
+  "app": "../../app",
+  "scheme": "Paisley",
+  "slug": "paisley",
+  "out": "../release",
+  "env": {
+   "APP_PLATFORM": "ios"
+  }
+ },
+ "copyright": "2026 Standard Mending Co.",
+ "privacyPolicyUrl": "https://minormending.github.io/nail-salon/paisley/privacy.html",
+ "supportUrl": "https://minormending.github.io/nail-salon/paisley/privacy.html",
+ "category": {
+  "primary": "GAMES",
+  "sub1": "GAMES_FAMILY",
+  "sub2": "GAMES_CASUAL"
+ },
+ "excludeTerritories": [
+  "CHN"
+ ],
+ "rating": {
+  "kidsAgeBand": "SIX_TO_EIGHT"
+ },
+ "locales": {
+  "en-US": {
+   "name": "Paisley: Nail & Henna Studio",
+   "subtitle": "Manicure Salon Games for Kids",
+   "keywords": "nails,polish,girls,mehndi,paint,hand,sticker,drawing,coloring,design,creative,beauty,offline,art",
+   "text": "text/en-US.json",
+   "screenshots": {
+    "iphone": {
+     "folder": "out/iphone-en",
+     "count": 8,
+     "type": "jpg"
+    }
+   }
+  },
+  "en-GB": {
+   "name": "Paisley: Nail & Henna Studio",
+   "subtitle": "Mehndi Salon Games for Kids",
+   "keywords": "nails,mehendi,mehandi,polish,manicure,girls,paint,hand,sticker,drawing,colouring,design,offline,art",
+   "text": "text/en-US.json",
+   "screenshots": {
+    "iphone": {
+     "folder": "out/iphone-en",
+     "count": 8,
+     "type": "jpg"
+    }
+   }
+  },
+  "es-MX": {
+   "name": "Paisley: Juego de Uñas y Henna",
+   "subtitle": "Salón de manicura para niños",
+   "keywords": "pintar,esmalte,niñas,mehndi,nail,salon,decorar,dibujar,stickers,manos,colorear,diseño,offline,arte",
+   "text": "text/es-419.json",
+   "screenshots": {
+    "iphone": {
+     "folder": "out/iphone-es",
+     "count": 8,
+     "type": "jpg"
+    }
+   }
+  },
+  "es-ES": {
+   "name": "Paisley: Juego de Uñas y Henna",
+   "subtitle": "Salón de manicura para niños",
+   "keywords": "pintar,pintauñas,esmalte,niñas,nail,decorar,dibujar,pegatinas,manos,colorear,diseño,offline,arte",
+   "text": "text/es-ES.json",
+   "screenshots": {
+    "iphone": {
+     "folder": "out/iphone-es",
+     "count": 8,
+     "type": "jpg"
+    }
+   }
+  },
+  "pt-BR": {
+   "name": "Paisley: Jogo de Unhas e Henna",
+   "subtitle": "Salão de manicure infantil",
+   "keywords": "esmalte,pintar,meninas,crianças,nail,mehndi,desenhar,decorar,adesivos,mãos,colorir,arte,offline",
+   "text": "text/pt-BR.json",
+   "screenshots": {
+    "iphone": {
+     "folder": "out/iphone-pt",
+     "count": 8,
+     "type": "jpg"
+    }
+   }
+  },
+  "hi": {
+   "name": "Paisley: मेहंदी और नेल आर्ट",
+   "subtitle": "बच्चों का नेल सैलून गेम",
+   "keywords": "mehndi,mehandi,henna,nails,polish,design,salon,kids,girls,games,drawing,डिज़ाइन,हिना,हाथ",
+   "text": "text/hi-IN.json",
+   "screenshots": {
+    "iphone": {
+     "folder": "out/iphone-hi",
+     "count": 8,
+     "type": "jpg"
+    }
+   }
+  }
+ },
+ "products": [],
+ "review": {
+  "notes": "review-notes.txt",
+  "video": "out/app-review.mp4"
+ },
+ "screens": {
+  "env": {
+   "EXPO_PUBLIC_QA": "1"
+  },
+  "link": "paisley://qa?fixture={screen}",
+  "ready": "ready:{screen}",
+  "langs": [
+   "en",
+   "es",
+   "pt",
+   "hi"
+  ],
+  "devices": [
+   "iPhone 17e",
+   "iPhone 17 Pro Max"
+  ],
+  "list": [
+   "home",
+   "home-saved",
+   "nails-bare",
+   "nails-painted",
+   "nails-shapes",
+   "nails-crowd",
+   "nails-old-save",
+   "nails-zoom-left-thumb",
+   "nails-zoom-left-pinky",
+   "nails-zoom-right-index",
+   "nails-zoom-right-ring",
+   "nails-panel-shape",
+   "nails-panel-pattern",
+   "nails-panel-stickers",
+   "nails-sticker-picked",
+   "nails-zoom-crowd",
+   "henna-fresh",
+   "henna-sel-gol",
+   "henna-sel-fingers",
+   "henna-sel-thumb",
+   "henna-sel-ring",
+   "henna-sel-cuff",
+   "henna-half",
+   "henna-mixed",
+   "henna-style-1",
+   "henna-style-2",
+   "henna-style-3",
+   "henna-style-4",
+   "henna-style-5",
+   "studio-empty",
+   "studio-drawing",
+   "studio-right",
+   "studio-layer2",
+   "studio-tool-stamp",
+   "studio-tool-jaali",
+   "studio-tool-wipe",
+   "studio-nib-fine",
+   "studio-mirror-off",
+   "motifs",
+   "stain-paste",
+   "stain-orange",
+   "stain-red",
+   "stain-deepest",
+   "stain-faded",
+   "stain-studio",
+   "stain-quick",
+   "stain-preview-brown",
+   "gallery-empty",
+   "gallery-full",
+   "gallery-henna",
+   "gallery-nails",
+   "share-nails",
+   "share-henna",
+   "share-studio",
+   "gate-parents",
+   "gate-share",
+   "parents",
+   "parents-quick",
+   "nails-painted@t3",
+   "henna-mixed@t5",
+   "nails-sticker-picked@t2",
+   "stain-deepest@t3",
+   "studio-drawing@t4",
+   "nails-shapes@t6",
+   "gallery-full@t4",
+   "home@t3"
+  ]
+ }
+}

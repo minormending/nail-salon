@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { S } from '../i18n';
 import { colors, fonts } from '../theme';
 import { IconButton } from './IconButton';
+import { Text } from './Text';
 
 type Props = {
   title: string;

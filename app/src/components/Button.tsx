@@ -1,9 +1,10 @@
 import React from 'react';
-import { Text, type StyleProp, type ViewStyle } from 'react-native';
+import { type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors, fonts, radius } from '../theme';
 import { HardDrop } from './HardDrop';
 import { Icon, type IconName } from './Icon';
+import { FIT, Text } from './Text';
 
 type Props = {
   label: string;
@@ -50,11 +51,12 @@ export function Button({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 10,
+        paddingHorizontal: 8,
         backgroundColor: bg,
       }}
     >
       <Icon name={icon} size={22} color={color} fill={iconFill} />
-      <Text style={{ fontFamily: fonts.heading, fontSize, color, includeFontPadding: false, paddingTop: 2 }}>
+      <Text {...FIT} style={{ fontFamily: fonts.heading, fontSize, color, includeFontPadding: false, paddingTop: 2 }}>
         {label}
       </Text>
       {trailingIcon ? <Icon name={trailingIcon} size={20} color={color} /> : null}

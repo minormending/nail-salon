@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '../src/components/Button';
 import { HennaHand } from '../src/components/HennaHand';
 import { Icon } from '../src/components/Icon';
+import { Text } from '../src/components/Text';
 import { S } from '../src/i18n';
 import { useStore, type HennaDesign } from '../src/state/store';
 import { border, colors, fonts } from '../src/theme';

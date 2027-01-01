@@ -1,9 +1,10 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, Switch, View } from 'react-native';
 
 import { Screen } from '../src/components/Screen';
+import { GROWS, Text } from '../src/components/Text';
 import { S } from '../src/i18n';
 import { gatePassedRecently } from '../src/lib/gate';
 import { cancelReminder, scheduleReminder, stageAt } from '../src/lib/stain';
@@ -166,7 +167,7 @@ export default function Parents() {
           >
             <View style={{ flex: 1 }}>
               <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 15, color: colors.plum }}>{S.parents.hennaReminder}</Text>
-              <Text style={{ fontFamily: fonts.bodySemi, fontSize: 12, lineHeight: 16.2, color: colors.muted }}>
+              <Text maxFontSizeMultiplier={GROWS} style={{ fontFamily: fonts.bodySemi, fontSize: 12, lineHeight: 16.2, color: colors.muted }}>
                 {S.parents.reminderNote}
               </Text>
             </View>
@@ -177,6 +178,7 @@ export default function Parents() {
               trackColor={{ false: colors.rule, true: colors.plum }}
               thumbColor={colors.cream}
               ios_backgroundColor={colors.rule}
+              style={{ alignSelf: 'center' }}
             />
           </View>
         </Section>
@@ -226,7 +228,7 @@ export default function Parents() {
           >
             {S.parents.blackTitle}
           </Text>
-          <Text style={{ marginTop: 6, fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 19.5, color: colors.plum }}>
+          <Text maxFontSizeMultiplier={GROWS} style={{ marginTop: 6, fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 19.5, color: colors.plum }}>
             {S.parents.blackBody}
           </Text>
         </Section>
@@ -250,12 +252,13 @@ export default function Parents() {
               <Text style={{ fontFamily: fonts.bodyHeavy, fontSize: 12, color: colors.plum }}>{S.parents.studioOpen}</Text>
             </View>
           </View>
-          <Text style={{ marginTop: 10, fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 19.5, color: colors.plum }}>
+          <Text maxFontSizeMultiplier={GROWS} style={{ marginTop: 10, fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 19.5, color: colors.plum }}>
             {S.parents.studioNote}
           </Text>
         </Section>
 
         <Text
+          maxFontSizeMultiplier={GROWS}
           style={{
             marginTop: 2,
             marginHorizontal: 6,

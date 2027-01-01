@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Pressable, Text } from 'react-native';
+import { AccessibilityInfo, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
@@ -7,6 +7,7 @@ import { S } from '../i18n';
 import { border, colors, fonts, radius } from '../theme';
 import { HardDrop } from './HardDrop';
 import { Icon } from './Icon';
+import { Text } from './Text';
 
 /*
  * "Start again" resets at once. Right after, a small Undo chip hangs below the button for a few

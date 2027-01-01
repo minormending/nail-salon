@@ -909,6 +909,20 @@ function bandPaths(poly: number[][], n: number): string[] {
   return out;
 }
 
+/** Stripes as plain shapes cut to the outline: bars `bar` wide every `step`, turned `deg` from upright. Draw them in a group turned back by 90 - deg. */
+function stripePaths(poly: number[][], step: number, bar: number, deg: number): string[] {
+  const a = ((90 - deg) * Math.PI) / 180;
+  const turned = poly.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+  const { y0, y1 } = polyBounds(turned);
+  const out: string[] = [];
+  for (let k = Math.floor(y0 / step); k * step < y1; k++) {
+    const from = Math.max(y0, k * step);
+    const to = Math.min(y1, k * step + bar);
+    if (to > from) out.push(polySlab(turned, from, to, y0, y1));
+  }
+  return out.filter(Boolean);
+}
+
 function seeded(seed: string): () => number {
   let h = 1779033703 ^ seed.length;
   for (let i = 0; i < seed.length; i++) {
@@ -1018,7 +1032,9 @@ export function NailPaint({ uid, d, look, line, strokeWidth, unit = 1 / CLOSE_K,
   const u = unit;
 
   // A special polish is drawn first and the pattern's marks go over it (a pattern on a plain colour is one fill).
-  const marks = pattern === 'dots' || pattern === 'stripes';
+  // iOS draws a turned SVG pattern wrongly (broken tiles, with the finger showing through), so there the stripes are shapes.
+  const drawnStripes = pattern === 'stripes' && Platform.OS === 'ios';
+  const marks = pattern === 'dots' || (pattern === 'stripes' && !drawnStripes);
   const fill = special ? 'none' : marks ? `url(#${fillId})` : color;
 
   // French: the white tip over the colour, its edge a gentle curve across the nail.
@@ -1034,7 +1050,7 @@ export function NailPaint({ uid, d, look, line, strokeWidth, unit = 1 / CLOSE_K,
             <Circle cx={19.5 * u} cy={19.5 * u} r={4.2 * u} fill={dot} />
           </Pattern>
         )}
-        {pattern === 'stripes' && (
+        {pattern === 'stripes' && !drawnStripes && (
           <Pattern
             id={fillId}
             width={22 * u}
@@ -1054,6 +1070,13 @@ export function NailPaint({ uid, d, look, line, strokeWidth, unit = 1 / CLOSE_K,
         </>
       ) : (
         <Path d={d} fill={fill} />
+      )}
+      {drawnStripes && (
+        <G transform="rotate(-55)">
+          {stripePaths(nailOutline(d), 22 * u, 9 * u, 35).map((sd, i) => (
+            <Path key={i} d={sd} fill={dot} />
+          ))}
+        </G>
       )}
       {french && (
         <>
