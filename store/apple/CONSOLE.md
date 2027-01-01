@@ -33,3 +33,5 @@ Found and fixed for the iPhone: tops of large letters and Hindi vowel signs cut 
 ## Sent
 
 - 2027-01-01, 12:39 AM: App Privacy published, then 1.0.0 (1) sent to App Review with the Kids Category (6-8). It goes live by itself once approved. State right after: waiting for review.
+- 2027-01-01, 11:31 AM: rejected by an automated message. Not a fault in the app: Apple asks four questions of this Kids Category app about analytics, ads, sharing and data collection (Guideline 1.3), and wants the answers as a reply in App Store Connect. No new build needed. The reply is `reply-2027-01-01.txt`, checked against the submitted 1.0.0 (1) file: no analytics or ad code, updates off, no push entitlement, no call to the device-ID or push-token functions that Expo's libraries contain. The same answers are now in `review-notes.txt` for the next version.
+- 2027-01-01, 12:58 PM: the reply was posted in App Store Connect. The submission still said "Unresolved Issues" right after; Apple answers there.

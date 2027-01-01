@@ -1,0 +1,22 @@
+Hello,
+
+Here are the answers to your questions about Guideline 1.3 for Paisley: Nail & Henna Studio, version 1.0.0 (1).
+
+1. Does the app include third-party analytics?
+No. The app contains no analytics, third-party or our own.
+
+2. Does the app include third-party advertising?
+No. The app shows no ads and contains no advertising SDK. It does not use the advertising identifier.
+
+3. Will the data be shared with any third parties?
+No. We collect no data, so there is none to share or store. The app makes no network connections of its own. What a child makes (designs, saved pictures, skin tone and settings) is kept only in the app's storage on the device. A picture leaves the app only if a grown-up answers the parental gate question and then chooses where to send or save it in the iOS share sheet. We do not receive it.
+
+4. Is the app collecting any user or device data for other purposes?
+No. The app collects no user or device data for any purpose. It has no account or sign-in and no in-app purchases. The one reminder is a local notification scheduled on the device; no push service is used.
+
+The only link out of the app is our privacy policy, inside the grown-up settings, which are behind the same parental gate. It opens in the browser:
+https://minormending.github.io/nail-salon/paisley/privacy.html
+
+These answers match the app's App Privacy details, "Data Not Collected".
+
+Thank you.

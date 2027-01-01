@@ -12,6 +12,11 @@ Henna reminder: one local notification, when a design reaches its darkest color.
 
 4. EXTERNAL SERVICES
 None. The app makes no network connections and collects no data. It has no sign-in, analytics, advertising, push or AI services.
+Kids Category, Guideline 1.3:
+- Third-party analytics: none, and none of our own.
+- Third-party advertising: none. No advertising SDK, no advertising identifier.
+- Data shared with third parties: none. Designs, pictures and settings stay in the app's storage on the device.
+- User or device data collected for any other purpose: none.
 
 5. REGIONS
 The app works the same in all regions; only the language differs (English, Spanish, Portuguese, Hindi). It is not offered in mainland China.
