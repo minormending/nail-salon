@@ -32,4 +32,4 @@ Found and fixed for the iPhone: tops of large letters and Hindi vowel signs cut 
 
 ## Sent
 
-Nothing yet.
+- 2027-01-01, 12:39 AM: App Privacy published, then 1.0.0 (1) sent to App Review with the Kids Category (6-8). It goes live by itself once approved. State right after: waiting for review.
